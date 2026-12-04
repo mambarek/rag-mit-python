@@ -1,0 +1,86 @@
+# RAG mit Python
+
+Code zum Udemy-Kurs **„RAG mit Python: vom Prototyp zum messbaren KI-Assistenten“**.
+
+Im Kurs baust du Schritt für Schritt einen Assistenten, der Fragen zu eigenen Dokumenten beantwortet: mit Quellen,
+mit einem ehrlichen „Das steht nicht im Handbuch“ und mit messbarer Qualität. Als Beispiel dient das Handbuch der
+erfundenen Firma Nordwind.
+
+Jeder Ordner gehört zu einer Lektion und enthält den Code aus dem Video, eine Übung und die Musterlösung.
+
+## Setup (Lektion 1.2)
+
+1. **uv installieren** ([Anleitung](https://docs.astral.sh/uv/getting-started/installation/)):
+
+   Mac und Linux:
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+   Windows (PowerShell):
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+
+2. **Code holen und Umgebung anlegen:**
+   ```bash
+   git clone https://github.com/mambarek/rag-mit-python.git
+   cd rag-mit-python
+   uv sync
+   ```
+
+3. **Sprachmodell wählen**, lokal oder in der Cloud. Der Code spricht die OpenAI-kompatible Schnittstelle, deshalb
+   funktionieren beide gleich.
+
+   *Lokal mit [Ollama](https://ollama.com/download)* (empfohlen: 16 GB Arbeitsspeicher):
+   ```bash
+   ollama pull qwen3:8b
+   ```
+
+4. **Umgebungsvariablen setzen** (gelten nur im aktuellen Terminal).
+
+   Mac und Linux, lokal mit Ollama:
+   ```bash
+   export LLM_BASE_URL=http://localhost:11434/v1
+   export LLM_MODEL=qwen3:8b
+   export LLM_API_KEY=ollama
+   ```
+   Windows (PowerShell):
+   ```powershell
+   $env:LLM_BASE_URL="http://localhost:11434/v1"
+   $env:LLM_MODEL="qwen3:8b"
+   $env:LLM_API_KEY="ollama"
+   ```
+   Ollama braucht keinen Schlüssel, die Bibliothek erwartet aber einen Text. In der Cloud setzt du die Adresse,
+   den Modellnamen und den Schlüssel deines Anbieters. **Den Schlüssel nie in eine Datei schreiben oder einchecken.**
+
+   Optional: `LLM_EXTRA_BODY` als JSON für besondere Einstellungen deines Servers.
+
+5. **Prüfen:**
+   ```bash
+   uv run 01-setup/pruefen.py
+   ```
+   Beim ersten Start lädt das Embedding-Modell [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) (MIT-Lizenz,
+   gut 2 GB). Läuft alles, siehst du eine Antwort des Sprachmodells und „Embedding-Modell: 1024 Zahlen“.
+
+## Notebooks
+
+Öffne den Ordner `rag-mit-python` in VS Code und wähle beim Notebook als Kernel die Umgebung `.venv`. Die
+Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich daneben.
+
+## Lektionen
+
+| Lektion | Ordner | Inhalt |
+|---|---|---|
+| 1.2 Setup | `01-setup` | Prüfskript für Sprachmodell und Embedding-Modell |
+| 2.1 Warum Modelle Fakten erfinden | `02-rag-von-hand/2.1-warum-rag` | dieselbe Frage ohne und mit Wissen |
+| 2.2 Embeddings | `02-rag-von-hand/2.2-embeddings` | Ähnlichkeit messen, Suche im Handbuch |
+| 2.3 Dokumente laden und zerlegen | `02-rag-von-hand/2.3-dokumente` | nach Überschriften und Sätzen zerlegen |
+| 2.4 Prompt, Antwort, Quellen | `02-rag-von-hand/2.4-antwort` | der erste Wissensassistent mit Quellen |
+
+Weitere Abschnitte (Messen, Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
+
+## Hinweise
+
+- Antworten von Sprachmodellen schwanken. Deine Ausgabe kann vom Video abweichen.
+- Code und Texte wurden mit KI-Unterstützung erstellt und vom Kursautor geprüft.
+- Lizenz: [MIT](LICENSE). Das Handbuch der Firma Nordwind ist frei erfunden.
