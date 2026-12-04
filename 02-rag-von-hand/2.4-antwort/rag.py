@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["numpy==2.5.5", "sentence-transformers==6.3.0", "openai==3.62.2"]
+# dependencies = ["numpy==2.5.5", "sentence-transformers==6.3.0", "openai==3.62.2", "python-dotenv==1.2.4"]
 # ///
 """Der erste Wissensassistent: suchen, Prompt bauen, antworten, Quellen zeigen."""
 import json
@@ -33,8 +33,10 @@ def baue_prompt(frage, treffer):
 
 
 def antworte(prompt):
+    from dotenv import load_dotenv
     from openai import OpenAI
 
+    load_dotenv()  # Variablen aus .env (Lektion 1.2)
     client = OpenAI(
         base_url=os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1"),
         api_key=os.environ.get("LLM_API_KEY", "lokal"),

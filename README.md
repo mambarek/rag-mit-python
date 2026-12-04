@@ -51,7 +51,15 @@ Jeder Ordner gehört zu einer Lektion und enthält den Code aus dem Video, eine 
    $env:LLM_API_KEY="ollama"
    ```
    Ollama braucht keinen Schlüssel, die Bibliothek erwartet aber einen Text. In der Cloud setzt du die Adresse,
-   den Modellnamen und den Schlüssel deines Anbieters. **Den Schlüssel nie in eine Datei schreiben oder einchecken.**
+   den Modellnamen und den Schlüssel deines Anbieters. **Den Schlüssel nie in den Code schreiben oder einchecken.**
+
+   Bequemer, weil es in jedem Terminal und in den Notebooks gilt: die Datei `.env`. Kopiere die Vorlage und trage
+   deine Werte ein; der Code lädt sie mit `load_dotenv()` aus dem Paket `python-dotenv`.
+   ```bash
+   cp .env.example .env
+   ```
+   Windows (PowerShell): `Copy-Item .env.example .env`. Die Datei `.env` steht in `.gitignore` und kommt nie ins
+   Repository. Im Terminal gesetzte Variablen haben Vorrang vor der Datei.
 
    Optional: `LLM_EXTRA_BODY` als JSON für besondere Einstellungen deines Servers.
 

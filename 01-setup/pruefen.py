@@ -1,14 +1,16 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["openai==3.62.2", "sentence-transformers==6.3.0"]
+# dependencies = ["openai==3.62.2", "python-dotenv==1.2.4", "sentence-transformers==6.3.0"]
 # ///
 """Prüft das Setup: Sprachmodell und Embedding-Modell je einmal aufrufen."""
 import json
 import os
 
+from dotenv import load_dotenv
 from openai import OpenAI
 from sentence_transformers import SentenceTransformer
 
+load_dotenv()  # liest .env, falls vorhanden; schon gesetzte Variablen gelten weiter
 client = OpenAI(
     base_url=os.environ["LLM_BASE_URL"],
     api_key=os.environ.get("LLM_API_KEY", "lokal"),
