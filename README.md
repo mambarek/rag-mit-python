@@ -86,6 +86,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 2.4 Prompt, Antwort, Quellen | `02-rag-von-hand/2.4-antwort` | der erste Wissensassistent mit Quellen |
 | 3.1 Ein Testset bauen | `03-erst-messen/3.1-testset` | Testfragen von Hand und vom Modell, Prüfskript |
 | 3.2 Retrieval messen | `03-erst-messen/3.2-retrieval` | Trefferquote, MRR und nDCG, Testset mit Alltagsfragen |
+| 3.3 Antworten bewerten mit LLM-Richter | `03-erst-messen/3.3-antworten` | Modell als Richter, Urteil mit Pydantic prüfen, Richter selbst prüfen |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
