@@ -100,6 +100,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 3.2 Retrieval messen | `03-erst-messen/3.2-retrieval` | Trefferquote, MRR und nDCG, Testset mit Alltagsfragen |
 | 3.3 Antworten bewerten mit LLM-Richter | `03-erst-messen/3.3-antworten` | Modell als Richter, Urteil mit Pydantic prüfen, Richter selbst prüfen |
 | 4.1 Vektordatenbank mit Qdrant | `04-retrieval-verbessern/4.1-qdrant` | Points speichern, gleich gut suchen, mit Filtern suchen |
+| 4.2 Struktur-Chunking mit Herkunftsangabe | `04-retrieval-verbessern/4.2-struktur-chunking` | an Überschriften schneiden, ehrlich gegen feste Länge messen, mit Quelle antworten |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
