@@ -61,8 +61,7 @@ def lade(zerlege=nach_struktur, max_zeichen=300, ordner=HANDBUCH):
 if __name__ == "__main__":
     for zerlege in (nach_struktur, nach_laenge):
         stuecke = lade(zerlege)
-        s = stuecke[2]
-        print(f"{zerlege.__name__}: {len(stuecke)} Stücke, zum Beispiel:")
-        print(f"  herkunft:   {s.herkunft or '(keine)'}")
+        s = stuecke[2]  # dasselbe Beispiel für beide Arten
+        print(f"{zerlege.__name__} ({len(stuecke)} Stücke): {s.herkunft or '(keine Herkunft)'}")
         print(f"  abschnitte: {s.abschnitte}")
-        print(f"  text:       {s.text}\n")
+        print(f"  text: {s.text[:60]} …")
