@@ -70,6 +70,17 @@ Jeder Ordner gehört zu einer Lektion und enthält den Code aus dem Video, eine 
    Beim ersten Start lädt das Embedding-Modell [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) (MIT-Lizenz,
    gut 2 GB). Läuft alles, siehst du eine Antwort des Sprachmodells und „Embedding-Modell: 1024 Zahlen“.
 
+## Qdrant (ab Lektion 4.1)
+
+Ab Abschnitt 4 liegen die Vektoren in der Vektordatenbank [Qdrant](https://qdrant.tech/documentation/). Sie läuft
+lokal in [Docker](https://docs.docker.com/get-started/get-docker/):
+```bash
+docker run -d --name qdrant -p 6333:6333 -v qdrant_daten:/qdrant/storage qdrant/qdrant:v1.20.3
+```
+Danach erreichst du Qdrant unter `http://localhost:6333`, die Weboberfläche unter `http://localhost:6333/dashboard`.
+Stoppen mit `docker stop qdrant`, weiter mit `docker start qdrant`; die Daten bleiben im Volume `qdrant_daten`.
+Läuft Qdrant woanders, setze `QDRANT_URL` (im Terminal oder in der `.env`).
+
 ## Notebooks
 
 Öffne den Ordner `rag-mit-python` in VS Code und wähle beim Notebook als Kernel die Umgebung `.venv`. Die
@@ -87,6 +98,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 3.1 Ein Testset bauen | `03-erst-messen/3.1-testset` | Testfragen von Hand und vom Modell, Prüfskript |
 | 3.2 Retrieval messen | `03-erst-messen/3.2-retrieval` | Trefferquote, MRR und nDCG, Testset mit Alltagsfragen |
 | 3.3 Antworten bewerten mit LLM-Richter | `03-erst-messen/3.3-antworten` | Modell als Richter, Urteil mit Pydantic prüfen, Richter selbst prüfen |
+| 4.1 Vektordatenbank mit Qdrant | `04-retrieval-verbessern/4.1-qdrant` | Points speichern, gleich gut suchen, mit Filtern suchen |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
