@@ -1033,6 +1033,7 @@ dependencies = [
     { name = "ipywidgets" },
     { name = "numpy" },
     { name = "openai" },
+    { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "sentence-transformers" },
 ]
@@ -1043,6 +1044,7 @@ requires-dist = [
     { name = "ipywidgets", specifier = "==8.1.9" },
     { name = "numpy", specifier = "==2.5.5" },
     { name = "openai", specifier = "==3.62.2" },
+    { name = "pydantic", specifier = "==2.14.4" },
     { name = "python-dotenv", specifier = "==1.2.4" },
     { name = "sentence-transformers", specifier = "==6.3.0" },
 ]
