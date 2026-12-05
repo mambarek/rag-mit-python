@@ -73,12 +73,13 @@ Jeder Ordner gehört zu einer Lektion und enthält den Code aus dem Video, eine 
 ## Qdrant (ab Lektion 4.1)
 
 Ab Abschnitt 4 liegen die Vektoren in der Vektordatenbank [Qdrant](https://qdrant.tech/documentation/). Sie läuft
-lokal in [Docker](https://docs.docker.com/get-started/get-docker/):
+lokal in [Docker](https://docs.docker.com/get-started/get-docker/). Alles Nötige steht in `docker-compose.yml`; starte
+im Kursordner:
 ```bash
-docker run -d --name qdrant -p 6333:6333 -v qdrant_daten:/qdrant/storage qdrant/qdrant:v1.20.3
+docker compose up -d
 ```
 Danach erreichst du Qdrant unter `http://localhost:6333`, die Weboberfläche unter `http://localhost:6333/dashboard`.
-Stoppen mit `docker stop qdrant`, weiter mit `docker start qdrant`; die Daten bleiben im Volume `qdrant_daten`.
+Stoppen mit `docker compose stop`, weiter mit `docker compose start`; die Daten bleiben im Volume `qdrant_daten`.
 Läuft Qdrant woanders, setze `QDRANT_URL` (im Terminal oder in der `.env`).
 
 ## Notebooks

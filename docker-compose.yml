@@ -1,0 +1,13 @@
+# Qdrant für den Kurs (ab Lektion 4.1). Starten im Kursordner: docker compose up -d
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    container_name: qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_daten:/qdrant/storage
+
+volumes:
+  qdrant_daten:
+    name: qdrant_daten
