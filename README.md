@@ -84,8 +84,11 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 2.2 Embeddings | `02-rag-von-hand/2.2-embeddings` | Ähnlichkeit messen, Suche im Handbuch |
 | 2.3 Dokumente laden und zerlegen | `02-rag-von-hand/2.3-dokumente` | nach Überschriften und Sätzen zerlegen |
 | 2.4 Prompt, Antwort, Quellen | `02-rag-von-hand/2.4-antwort` | der erste Wissensassistent mit Quellen |
+| 3.1 Ein Testset bauen | `03-erst-messen/3.1-testset` | Testfragen von Hand und vom Modell, Prüfskript |
 
-Weitere Abschnitte (Messen, Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
+Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
+
+Weitere Abschnitte (Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
 
 ## Hinweise
 
