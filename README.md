@@ -107,11 +107,15 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
 | 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
+| 6.1 FastAPI mit Streaming | `06-ausliefern/6.1-fastapi-streaming` | Web-API mit einem Schlüssel je Rolle, Antwort als Server-Sent Events erst nach der Prüfung, ehrlich messen, was der Strom bringt |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
 Ab Lektion 4.4 kommt der Reranker [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3)
 (Apache-2.0, gut 2 GB) dazu. Er lädt beim ersten Start von selbst.
+
+Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eigene Schlüssel, `API_KEY_ALLE` und
+`API_KEY_PERSONAL`; wie du sie erzeugst, steht in `.env.example`.
 
 Weitere Abschnitte (Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
 
