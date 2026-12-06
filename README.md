@@ -102,8 +102,12 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.1 Vektordatenbank mit Qdrant | `04-retrieval-verbessern/4.1-qdrant` | Points speichern, gleich gut suchen, mit Filtern suchen |
 | 4.2 Struktur-Chunking mit Herkunftsangabe | `04-retrieval-verbessern/4.2-struktur-chunking` | an Überschriften schneiden, ehrlich gegen feste Länge messen, mit Quelle antworten |
 | 4.3 Hybrid-Suche | `04-retrieval-verbessern/4.3-hybrid-suche` | BM25 von Hand, RRF und gewichtete Fusion messen, Kennungen wie F-24 finden |
+| 4.4 Reranking mit Cross-Encoder | `04-retrieval-verbessern/4.4-reranking` | Cross-Encoder von Hand, die ersten 10 Kandidaten neu ordnen, Treffer@1 und Zeit messen |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
+
+Ab Lektion 4.4 kommt der Reranker [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+(Apache-2.0, gut 2 GB) dazu. Er lädt beim ersten Start von selbst.
 
 Weitere Abschnitte (Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
 
