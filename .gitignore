@@ -13,3 +13,5 @@ handnoten.jsonl
 experimente.jsonl
 /05-verlaessliche-antworten/5.3-prompt-injection/quarantaene.json
 /06-ausliefern/6.1-fastapi-streaming/quarantaene.json
+/06-ausliefern/6.2-inkrementell-indexieren/quarantaene.json
+/06-ausliefern/6.2-inkrementell-indexieren/gedaechtnis.json
