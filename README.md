@@ -105,6 +105,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.4 Reranking mit Cross-Encoder | `04-retrieval-verbessern/4.4-reranking` | Cross-Encoder von Hand, die ersten 10 Kandidaten neu ordnen, Treffer@1 und Zeit messen |
 | 4.5 Experimente vergleichen | `04-retrieval-verbessern/4.5-experimente` | jeden Lauf mit Einstellungen protokollieren, Läufe Frage für Frage vergleichen, Zufall per Bootstrap erkennen |
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
+| 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
