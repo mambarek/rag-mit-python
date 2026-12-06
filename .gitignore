@@ -15,3 +15,7 @@ experimente.jsonl
 /06-ausliefern/6.1-fastapi-streaming/quarantaene.json
 /06-ausliefern/6.2-inkrementell-indexieren/quarantaene.json
 /06-ausliefern/6.2-inkrementell-indexieren/gedaechtnis.json
+/06-ausliefern/6.3-tracing-eval/quarantaene.json
+/06-ausliefern/6.3-tracing-eval/gedaechtnis.json
+/06-ausliefern/6.3-tracing-eval/spuren.jsonl
+/06-ausliefern/6.3-tracing-eval/referenz.json

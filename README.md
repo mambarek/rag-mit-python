@@ -109,6 +109,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
 | 6.1 FastAPI mit Streaming | `06-ausliefern/6.1-fastapi-streaming` | Web-API mit einem Schlüssel je Rolle, Antwort als Server-Sent Events erst nach der Prüfung, ehrlich messen, was der Stream bringt |
 | 6.2 Inkrementelles Indexieren | `06-ausliefern/6.2-inkrementell-indexieren` | Fingerabdruck als ID, Abgleich mit Qdrant über Sets, Gedächtnis für die Prüfung: nur Neues wird eingebettet und geprüft |
+| 6.3 Tracing und Eval als Qualitätsschranke | `06-ausliefern/6.3-tracing-eval` | Trace mit Spans für jede Anfrage, Trace-ID im Header, Testset als Schranke: Vergleich mit einer Referenz, Exit-Code 1 bei Rot |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
