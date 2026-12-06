@@ -7,7 +7,7 @@ import time
 import httpx
 from dotenv import load_dotenv
 
-URL = "http://localhost:8080/strom"
+URL = "http://localhost:8080/stream"
 
 
 def ereignisse(antwort):

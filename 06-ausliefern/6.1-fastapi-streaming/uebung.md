@@ -19,10 +19,10 @@ Aufgaben:
    `--schluessel API_KEY_PERSONAL`. Gleiche Frage, andere Antwort: Woran liegt das? Schau dir auch die Quellen an.
 2. Öffne `http://localhost:8080/docs` im Browser. FastAPI baut aus den Pydantic-Modellen eine Seite zum Ausprobieren.
    Trag einen Schlüssel über „Authorize“ ein und stell eine Frage an `/antwort`. Was passiert ohne Schlüssel?
-3. Frage zum Nachdenken: Was passiert in `/strom`, wenn das Modell das Feld `antwort` vor die Belege schreibt? Warum
+3. Frage zum Nachdenken: Was passiert in `/stream`, wenn das Modell das Feld `antwort` vor die Belege schreibt? Warum
    ist der Code trotzdem sicher? Und was kostet das?
 
-Tipp zu 3: Lies `strom_antwort` in `api.py` Zeile für Zeile und überlege, was `from_json` liefert, wenn zuerst
+Tipp zu 3: Lies `stream_antwort` in `api.py` Zeile für Zeile und überlege, was `from_json` liefert, wenn zuerst
 `{"antwort": "30 Tage` ankommt.
 
 Die Musterlösung steht in [loesung.md](loesung.md). Versuch es zuerst selbst.

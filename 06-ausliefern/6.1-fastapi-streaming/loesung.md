@@ -36,7 +36,7 @@ nur den Schlüssel für alle hat, kommt an die Gehaltsbänder nicht heran.
 
 ## 2. Die Seite `/docs`
 
-Unter `http://localhost:8080/docs` zeigt FastAPI beide Endpoints, `/antwort` und `/strom`, mit den Feldern aus
+Unter `http://localhost:8080/docs` zeigt FastAPI beide Endpoints, `/antwort` und `/stream`, mit den Feldern aus
 `Anfrage` und `Ergebnis`. Rechts oben steht „Authorize“, weil `api.py` den Schlüssel mit `APIKeyHeader` liest. Dort
 trägst du den Wert von `API_KEY_ALLE` ein, danach schickt die Seite ihn bei jeder Anfrage im Header `X-API-Key` mit.
 
@@ -48,7 +48,7 @@ Die Seite lädt ihre Skripte aus dem Internet. Ohne Verbindung bleibt sie leer, 
 
 ## 3. Felder in anderer Reihenfolge
 
-`strom_antwort` prüft genau einmal, nämlich in dem Moment, in dem das Feld `antwort` zum ersten Mal auftaucht.
+`stream_antwort` prüft genau einmal, nämlich in dem Moment, in dem das Feld `antwort` zum ersten Mal auftaucht.
 Schreibt das Modell `antwort` zuerst, liefert `from_json` an dieser Stelle zum Beispiel `{"antwort": ""}`: Es gibt
 noch kein `im_handbuch` und keine Belege. `teil.get("im_handbuch")` ist `None`, `belegt([], quellen)` ist `False`,
 also bricht `break` die Schleife ab. Der Nutzer bekommt „Das steht nicht im Handbuch.“ und kein Wort der
@@ -56,7 +56,7 @@ ungeprüften Antwort.
 
 Ich habe das ohne Modell nachgespielt, mit einer erfundenen Ausgabe, die Zeichen für Zeichen hereinkommt:
 
-| Reihenfolge der Felder | Was `/strom` schickt |
+| Reihenfolge der Felder | Was `/stream` schickt |
 |---|---|
 | belege, im_handbuch, antwort (wie im Schema) | die Antwort Stück für Stück, am Ende die Belege |
 | antwort, belege, im_handbuch | „Das steht nicht im Handbuch.“ |
@@ -64,5 +64,5 @@ Ich habe das ohne Modell nachgespielt, mit einer erfundenen Ausgabe, die Zeichen
 
 Sicher ist der Code also, weil er im Zweifel ablehnt, wie in 5.1. Aber es kostet etwas: Eine richtige Antwort
 würde abgelehnt, nur weil die Felder anders geordnet sind. Darum ist es wichtig, dass das Modell sich an die
-Reihenfolge im Schema hält. Bei uns tut es das: `messen.py` findet mit und ohne Strom dieselben Antworten, bei allen
+Reihenfolge im Schema hält. Bei uns tut es das: `messen.py` findet mit und ohne Stream dieselben Antworten, bei allen
 86 Testfragen. Wechselst du das Modell oder den Server, lass `messen.py` wieder laufen.

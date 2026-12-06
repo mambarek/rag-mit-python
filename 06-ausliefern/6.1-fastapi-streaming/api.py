@@ -1,4 +1,4 @@
-"""Neu in 6.1: Der Assistent als Web-API, die Antwort auch als Strom.
+"""Neu in 6.1: Der Assistent als Web-API, die Antwort auch als Stream.
 
 Start: uv run uvicorn api:app --port 8080
 """
@@ -69,7 +69,7 @@ def antwort(anfrage: Anfrage, rolle: str = Depends(rolle_aus)) -> Ergebnis:
                     quellen=[s.herkunft for s in stuecke])
 
 
-def strom(assistent, frage, quellen):
+def stream(assistent, frage, quellen):
     """Wie frage_modell in assistent.py, aber mit stream=True: der wachsende Text."""
     schema = {"name": "antwort", "schema": Antwort.model_json_schema()}
     with assistent.client.chat.completions.create(
@@ -88,15 +88,15 @@ def strom(assistent, frage, quellen):
                 yield text
 
 
-@app.post("/strom", response_class=EventSourceResponse)
-def strom_antwort(anfrage: Anfrage, rolle: str = Depends(rolle_aus)):
+@app.post("/stream", response_class=EventSourceResponse)
+def stream_antwort(anfrage: Anfrage, rolle: str = Depends(rolle_aus)):
     """Quellen sofort, dann die Antwort Stück für Stück, aber erst nach der Prüfung."""
     assistent = assistenten[rolle]
     stuecke = assistent.finde(anfrage.frage)
     yield ServerSentEvent(event="quellen", data=[s.herkunft for s in stuecke])
     quellen = nummeriert(stuecke)
     gezeigt = None  # None heißt: noch nicht geprüft
-    for text in strom(assistent, anfrage.frage, quellen):
+    for text in stream(assistent, anfrage.frage, quellen):
         teil = from_json(text, allow_partial="trailing-strings")
         if "antwort" not in teil:
             continue  # Belege und im_handbuch sind noch nicht fertig
