@@ -1,0 +1,5 @@
+{
+  "personen": {
+    "alex": {"name": "Alex Neumann", "anspruch": 30, "genommen": 12}
+  }
+}

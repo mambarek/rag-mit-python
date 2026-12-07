@@ -24,3 +24,6 @@ experimente.jsonl
 /06-ausliefern/6.4-langfuse/spuren.jsonl
 /06-ausliefern/6.4-langfuse/referenz.json
 /06-ausliefern/6.4-langfuse/langfuse.env
+/07-agent/7.1-tool-calling/antraege.jsonl
+/07-agent/7.1-tool-calling/quarantaene.json
+/07-agent/7.1-tool-calling/gedaechtnis.json
