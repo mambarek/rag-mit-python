@@ -19,3 +19,8 @@ experimente.jsonl
 /06-ausliefern/6.3-tracing-eval/gedaechtnis.json
 /06-ausliefern/6.3-tracing-eval/spuren.jsonl
 /06-ausliefern/6.3-tracing-eval/referenz.json
+/06-ausliefern/6.4-langfuse/quarantaene.json
+/06-ausliefern/6.4-langfuse/gedaechtnis.json
+/06-ausliefern/6.4-langfuse/spuren.jsonl
+/06-ausliefern/6.4-langfuse/referenz.json
+/06-ausliefern/6.4-langfuse/langfuse.env

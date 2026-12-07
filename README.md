@@ -110,6 +110,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 6.1 FastAPI mit Streaming | `06-ausliefern/6.1-fastapi-streaming` | Web-API mit einem Schlüssel je Rolle, Antwort als Server-Sent Events erst nach der Prüfung, ehrlich messen, was der Stream bringt |
 | 6.2 Inkrementelles Indexieren | `06-ausliefern/6.2-inkrementell-indexieren` | Fingerabdruck als ID, Abgleich mit Qdrant über Sets, Gedächtnis für die Prüfung: nur Neues wird eingebettet und geprüft |
 | 6.3 Tracing und Eval als Qualitätsschranke | `06-ausliefern/6.3-tracing-eval` | Trace mit Spans für jede Anfrage, Trace-ID im Header, Testset als Schranke: Vergleich mit einer Referenz, Exit-Code 1 bei Rot |
+| 6.4 Tracing mit Langfuse (optional) | `06-ausliefern/6.4-langfuse` | Langfuse selbst betreiben mit Docker Compose, dieselben Spans zusätzlich an Langfuse, Traces im Browser als Baum und Zeitleiste |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -118,6 +119,10 @@ Ab Lektion 4.4 kommt der Reranker [`BAAI/bge-reranker-v2-m3`](https://huggingfac
 
 Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eigene Schlüssel, `API_KEY_ALLE` und
 `API_KEY_PERSONAL`; wie du sie erzeugst, steht in `.env.example`.
+
+Lektion 6.4 ist freiwillig: Langfuse braucht etwa 4 GB Arbeitsspeicher. Wer mitmachen will, holt das Paket
+mit `uv sync --extra langfuse` und startet im Ordner `06-ausliefern/6.4-langfuse` erst `uv run python einrichten.py`,
+dann `docker compose up -d`. Alles Weitere steht in `docker-compose.yml`.
 
 Weitere Abschnitte (Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
 
