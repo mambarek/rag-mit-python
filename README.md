@@ -61,7 +61,9 @@ Jeder Ordner gehört zu einer Lektion und enthält den Code aus dem Video, eine 
    Windows (PowerShell): `Copy-Item .env.example .env`. Die Datei `.env` steht in `.gitignore` und kommt nie ins
    Repository. Im Terminal gesetzte Variablen haben Vorrang vor der Datei.
 
-   Optional: `LLM_EXTRA_BODY` als JSON für besondere Einstellungen deines Servers.
+   Optional: `LLM_EXTRA_BODY` als JSON für besondere Einstellungen deines Servers. In `.env.example` schaltet
+   es bei qwen3 über Ollama die Denkphase ab, damit kleine lokale Modelle flüssig antworten. Nicht nötig, wenn
+   dein Server das Modell schon ohne Denkphase betreibt; für die Cloud weglassen.
 
 5. **Prüfen:**
    ```bash
@@ -112,6 +114,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 6.3 Tracing und Eval als Qualitätsschranke | `06-ausliefern/6.3-tracing-eval` | Trace mit Spans für jede Anfrage, Trace-ID im Header, Testset als Schranke: Vergleich mit einer Referenz, Exit-Code 1 bei Rot |
 | 6.4 Tracing mit Langfuse (optional) | `06-ausliefern/6.4-langfuse` | Langfuse selbst betreiben mit Docker Compose, dieselben Spans zusätzlich an Langfuse, Traces im Browser als Baum und Zeitleiste |
 | 7.1 Tool Calling von Grund auf | `07-agent/7.1-tool-calling` | Drei Werkzeuge mit Schema aus Pydantic, die Schleife von Hand: Das Modell wünscht sich Werkzeuge, unser Code führt sie aus, Handeln nur nach Rückfrage |
+| 7.2 Such-Agent mit LangChain | `07-agent/7.2-langchain-agent` | Derselbe Agent mit `create_agent`: Werkzeuge mit `@tool`, die Person im Kontext statt im Schema, Rundenlimit und Rückfrage als Middleware, Fortsetzen nach der Rückfrage |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 

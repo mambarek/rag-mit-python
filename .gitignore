@@ -27,3 +27,6 @@ experimente.jsonl
 /07-agent/7.1-tool-calling/antraege.jsonl
 /07-agent/7.1-tool-calling/quarantaene.json
 /07-agent/7.1-tool-calling/gedaechtnis.json
+/07-agent/7.2-langchain-agent/antraege.jsonl
+/07-agent/7.2-langchain-agent/quarantaene.json
+/07-agent/7.2-langchain-agent/gedaechtnis.json
