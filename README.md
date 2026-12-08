@@ -116,6 +116,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 7.1 Tool Calling von Grund auf | `07-agent/7.1-tool-calling` | Drei Werkzeuge mit Schema aus Pydantic, die Schleife von Hand: Das Modell wünscht sich Werkzeuge, unser Code führt sie aus, Handeln nur nach Rückfrage |
 | 7.2 Such-Agent mit LangChain | `07-agent/7.2-langchain-agent` | Derselbe Agent mit `create_agent`: Werkzeuge mit `@tool`, die Person im Kontext statt im Schema, Rundenlimit und Rückfrage als Middleware, Fortsetzen nach der Rückfrage |
 | 7.3 Der Assistent als MCP-Server | `07-agent/7.3-mcp-server` | Dieselben drei Werkzeuge als MCP-Server über stdio: Der Server fragt selbst nach (Elicitation), der Agent aus 7.2 holt sich die Werkzeuge vom Server, ein zweites Programm nutzt denselben Server, eine Dateisperre gegen doppelte Anträge |
+| 7.4 Agentic RAG: Treffer prüfen, sonst neu suchen | `07-agent/7.4-crag` | Corrective RAG im Suchwerkzeug: Das Modell prüft die ersten drei Treffer, sonst die ersten zehn, sonst sucht es mit einer umformulierten Frage, sonst Rückfall; erst von Hand, dann als Graph mit LangGraph; Messung ohne und mit CRAG |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
