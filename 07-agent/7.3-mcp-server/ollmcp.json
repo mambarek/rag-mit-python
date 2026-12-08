@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "nordwind": {
+      "command": "uv",
+      "args": [
+        "run",
+        "server.py",
+        "--person",
+        "alex"
+      ]
+    }
+  }
+}

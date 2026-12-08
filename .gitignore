@@ -30,3 +30,7 @@ experimente.jsonl
 /07-agent/7.2-langchain-agent/antraege.jsonl
 /07-agent/7.2-langchain-agent/quarantaene.json
 /07-agent/7.2-langchain-agent/gedaechtnis.json
+/07-agent/7.3-mcp-server/antraege.jsonl
+/07-agent/7.3-mcp-server/antraege.jsonl.lock
+/07-agent/7.3-mcp-server/quarantaene.json
+/07-agent/7.3-mcp-server/gedaechtnis.json

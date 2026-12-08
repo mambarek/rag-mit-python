@@ -115,6 +115,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 6.4 Tracing mit Langfuse (optional) | `06-ausliefern/6.4-langfuse` | Langfuse selbst betreiben mit Docker Compose, dieselben Spans zusätzlich an Langfuse, Traces im Browser als Baum und Zeitleiste |
 | 7.1 Tool Calling von Grund auf | `07-agent/7.1-tool-calling` | Drei Werkzeuge mit Schema aus Pydantic, die Schleife von Hand: Das Modell wünscht sich Werkzeuge, unser Code führt sie aus, Handeln nur nach Rückfrage |
 | 7.2 Such-Agent mit LangChain | `07-agent/7.2-langchain-agent` | Derselbe Agent mit `create_agent`: Werkzeuge mit `@tool`, die Person im Kontext statt im Schema, Rundenlimit und Rückfrage als Middleware, Fortsetzen nach der Rückfrage |
+| 7.3 Der Assistent als MCP-Server | `07-agent/7.3-mcp-server` | Dieselben drei Werkzeuge als MCP-Server über stdio: Der Server fragt selbst nach (Elicitation), der Agent aus 7.2 holt sich die Werkzeuge vom Server, ein zweites Programm nutzt denselben Server, eine Dateisperre gegen doppelte Anträge |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -127,6 +128,11 @@ Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eige
 Lektion 6.4 ist freiwillig: Langfuse braucht etwa 4 GB Arbeitsspeicher. Wer mitmachen will, holt das Paket
 mit `uv sync --extra langfuse` und startet im Ordner `06-ausliefern/6.4-langfuse` erst `uv run python einrichten.py`,
 dann `docker compose up -d`. Alles Weitere steht in `docker-compose.yml`.
+
+In Lektion 7.3 nutzt ein zweites Programm unseren MCP-Server: [ollmcp](https://github.com/jonigl/mcp-client-for-ollama),
+ein Chat im Terminal für Ollama. Es ist nicht Teil des Projekts. Starte es im Ordner `07-agent/7.3-mcp-server` mit
+`uvx --from mcp-client-for-ollama==0.35.1 ollmcp --servers-json ollmcp.json --model qwen3:8b` und gib danach `/tm`
+ein: Ohne diesen Befehl bricht qwen3:8b mit eingeschalteter Denkphase ab.
 
 Weitere Abschnitte (Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
 
