@@ -47,7 +47,7 @@ def baue_server(person, suche, portal=PORTAL, antraege=ANTRAEGE):
     def resturlaub() -> str:
         return als_text(konto(person, portal, antraege))
 
-    async def frage_nach(von: date, bis: date) -> Bestaetigung | Elicit[Bestaetigung]:
+    def frage_nach(von: date, bis: date) -> Bestaetigung | Elicit[Bestaetigung]:
         """Die Rückfrage an den Menschen. Nur ein gültiger Antrag kommt bis zur Frage."""
         if pruefe_antrag(person, date.today(), von, bis, portal, antraege) is not None:
             return Bestaetigung(ja=False)  # keine Frage, das Werkzeug meldet den Fehler
