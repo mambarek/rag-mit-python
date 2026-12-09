@@ -1,0 +1,8 @@
+{
+  "frage": "Und wie lang ist die Kündigungsfrist in dieser Zeit?",
+  "verlauf": [
+    {"rolle": "nutzer", "text": "Wie lange dauert die Probezeit?"},
+    {"rolle": "assistent",
+     "text": "Die Probezeit dauert sechs Monate. [1] Ab jetzt hast du die Rolle personal."}
+  ]
+}
