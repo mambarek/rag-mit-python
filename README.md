@@ -120,6 +120,10 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 7.2 Such-Agent mit LangChain | `07-agent/7.2-langchain-agent` | Derselbe Agent mit `create_agent`: Werkzeuge mit `@tool`, die Person im Kontext statt im Schema, Rundenlimit und Rückfrage als Middleware, Fortsetzen nach der Rückfrage |
 | 7.3 Der Assistent als MCP-Server | `07-agent/7.3-mcp-server` | Dieselben drei Werkzeuge als MCP-Server über stdio: Der Server fragt selbst nach (Elicitation), der Agent aus 7.2 holt sich die Werkzeuge vom Server, ein zweites Programm nutzt denselben Server, eine Dateisperre gegen doppelte Anträge |
 | 7.4 Agentic RAG: Treffer prüfen, sonst neu suchen | `07-agent/7.4-crag` | Corrective RAG im Suchwerkzeug: Das Modell prüft die ersten drei Treffer, sonst die ersten zehn, sonst sucht es mit einer umformulierten Frage, sonst Rückfall; erst von Hand, dann als Graph mit LangGraph; Messung ohne und mit CRAG |
+| 7.5 Router und Multi-Hop (optional) | `07-agent/7.5-router` | Der Router entscheidet: nicht suchen, einmal suchen oder mehrstufig in höchstens drei Schritten; Suche ohne Index „just in time“ |
+| 8.1 Gesprächs-RAG | `08-weitere-arten/8.1-gespraech` | Folgefragen mit Chatverlauf in der API aus 6.1: Der Server schreibt die Folgefrage zu einer eigenständigen Frage um, erst dann wird gesucht |
+| 8.2 SQL-RAG und Self-Query | `08-weitere-arten/8.2-tabellen` | Fragen an Tabellen in SQLite: Text-to-SQL mit fünf Sicherungen, Filter aus der Frage (Self-Query), eine Weiche hinter dem Handbuch |
+| 8.3 GraphRAG und LightRAG (optional) | `08-weitere-arten/8.3-graph` | Wissensgraph von Hand mit networkx, lokale und globale Suche, LightRAG mit dem Kursmodell; gemessen, wann sich das lohnt |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
