@@ -35,6 +35,9 @@ Jeder Ordner gehört zu einer Lektion und enthält den Code aus dem Video, eine 
    ```bash
    ollama pull qwen3:8b
    ```
+   Stell die Kontextlänge auf 4.096 Tokens (4k), so wie im Kurs gemessen: in der Ollama-App unter Einstellungen
+   mit dem Schieberegler, oder beim Start im Terminal mit `OLLAMA_CONTEXT_LENGTH=4096 ollama serve`. Neuere
+   Versionen wählen sonst je nach Grafikspeicher mehr, und deine Ergebnisse weichen von den Messungen ab.
 
 4. **Umgebungsvariablen setzen** (gelten nur im aktuellen Terminal).
 
