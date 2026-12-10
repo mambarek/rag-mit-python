@@ -688,16 +688,16 @@ def uebersicht():
     pruefe_vergleichbar(laeufe)
     basis = laeufe[next((v for v in da if v != "wegweiser"), da[0])][0]
     kopf = f"{'Gruppe':<20}{'Anzahl':>6}  {'Prüfung':<12}"
-    zeilen = [kopf + "".join(f"{v:>13}" for v in da)]
+    zeilen = [kopf + "".join(f"{v:>12}" for v in da)]  # 112 Zeichen: passt ins Terminal
     for name, ids in gruppen(basis).items():
         for pruefung in ("ausgang_ok", *HAUPT.get(name, ())):
             zellen = [bestanden(laeufe[v], pruefung, ids) for v in da]
             zeilen.append(f"{name:<20}{len(ids):>6}  {pruefung:<12}"
-                          + "".join(f"{z:>13}" for z in zellen))
+                          + "".join(f"{z:>12}" for z in zellen))
     alle = [e["id"] for e in basis]
     for s in ("sekunden", "aufrufe"):
         mittelwerte = [mittel(laeufe[v], s, alle) for v in da]
-        zeilen.append(f"{s + ' im Mittel':<40}" + "".join(f"{w:>13}" for w in mittelwerte))
+        zeilen.append(f"{s + ' im Mittel':<40}" + "".join(f"{w:>12}" for w in mittelwerte))
     print(f"Läufe: {', '.join(f'{v} {len(laeufe[v])}' for v in da)}\n")
     print("\n".join(zeilen))
 
