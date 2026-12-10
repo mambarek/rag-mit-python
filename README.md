@@ -124,6 +124,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 8.1 Gesprächs-RAG | `08-weitere-arten/8.1-gespraech` | Folgefragen mit Chatverlauf in der API aus 6.1: Der Server schreibt die Folgefrage zu einer eigenständigen Frage um, erst dann wird gesucht |
 | 8.2 SQL-RAG und Self-Query | `08-weitere-arten/8.2-tabellen` | Fragen an Tabellen in SQLite: Text-to-SQL mit fünf Sicherungen, Filter aus der Frage (Self-Query), eine Weiche hinter dem Handbuch |
 | 8.3 GraphRAG und LightRAG (optional) | `08-weitere-arten/8.3-graph` | Wissensgraph von Hand mit networkx, lokale und globale Suche, LightRAG mit dem Kursmodell; gemessen, wann sich das lohnt |
+| 8.4 Multimodal (optional) | `08-weitere-arten/8.4-multimodal` | Vier Wege für Seiten als Bild: OCR mit Tesseract, Abschrift durch ein Vision-Modell, Suche im Seitenbild mit Late Interaction (MaxSim), Antwort direkt aus dem Bild; Prüfung je Seite gegen versteckte Anweisungen; Docling als Praxiswerkzeug |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -142,7 +143,35 @@ ein Chat im Terminal für Ollama. Es ist nicht Teil des Projekts. Starte es im O
 `uvx --from mcp-client-for-ollama==0.35.1 ollmcp --servers-json ollmcp.json --model qwen3:8b` und gib danach `/tm`
 ein: Ohne diesen Befehl bricht qwen3:8b mit eingeschalteter Denkphase ab.
 
-Weitere Abschnitte (Verbessern, Verlässlichkeit, Ausliefern, Agenten) kommen mit dem Kurs dazu.
+Lektion 8.4 ist freiwillig und braucht einiges zusätzlich:
+- **Pakete:** `uv sync --extra multimodal`. Wer auch 6.4 mitmacht: `uv sync --extra langfuse --extra multimodal`,
+  denn `uv sync` entfernt jedes Extra, das du nicht nennst. Ohne `sync` geht auch jedes Mal
+  `uv run --extra multimodal python …`.
+- **Tesseract mit deutschen Sprachdaten** für die OCR:
+  macOS mit [Homebrew](https://brew.sh): `brew install tesseract tesseract-lang`.
+  Linux (Debian, Ubuntu): `sudo apt install tesseract-ocr tesseract-ocr-deu`.
+  Windows: der [Installer der UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki), dort Deutsch ankreuzen.
+  Liegt das Programm nicht im `PATH`, trag den Pfad als `TESSERACT` in die `.env` ein (Zeile in `.env.example`).
+  Unter Windows nicht ausprobiert.
+- **Das Vision-Modell:** `ollama pull qwen3-vl:8b-instruct` (6,2 GB, Apache-2.0). Es läuft im selben Server wie
+  das Textmodell, also an der Adresse aus `LLM_BASE_URL`; mit einem Anbieter in der Cloud geht 8.4 so nicht.
+- **Das Modell für die Suche im Seitenbild:** [`perplexity-ai/pplx-embed-v2-late-0.6b`](https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b)
+  (MIT-Lizenz, 2,4 GB). Übernimm dafür die Zeile `SEITEN_MODELL` aus `.env.example` in deine `.env`. Es lädt beim
+  ersten `indexieren`. Ohne Grafikbeschleunigung braucht es rund 5 bis 7 Sekunden je Seite, für die zwölf Seiten
+  also gut eine Minute.
+- **Bei 16 GB Arbeitsspeicher** starte Ollama mit `OLLAMA_MAX_LOADED_MODELS=1`, damit nur ein Modell im Speicher
+  liegt: `OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_MAX_LOADED_MODELS=1 ollama serve`. Windows (PowerShell):
+  `$env:OLLAMA_CONTEXT_LENGTH=4096; $env:OLLAMA_MAX_LOADED_MODELS=1; ollama serve`.
+- **Docling** (`docling_versuch.py`) läuft in einer eigenen Umgebung, die Pakete stehen im Kopf der Datei. Starte es
+  im Ordner der Lektion mit `uv run docling_versuch.py`, das sind rund 1,1 GB Pakete. Beim ersten Start lädt Docling
+  seine Layout-Modelle von Hugging Face (`docling-project/docling-layout-heron`, `docling-project/docling-models`)
+  und die Modelle seiner OCR von ModelScope (`modelscope.cn/models/RapidAI/RapidOCR`, rund 60 MB).
+- Die zwölf Seiten liegen als fertige PNGs in `bilder/`. `bilder_erzeugen.py` zeigt, wie sie entstanden sind; es
+  zeichnet mit einer Schrift deines Systems, eine Schriftdatei liegt nicht im Repository.
+- **Aufräumen:** `uv run --extra multimodal python multimodal.py aufraeumen` löscht die drei Sammlungen von 8.4 in
+  Qdrant.
+
+Weitere Lektionen (8.5, Abschnitte 9 und 10) kommen mit dem Kurs dazu.
 
 ## Hinweise
 

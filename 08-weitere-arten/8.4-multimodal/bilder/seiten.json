@@ -1,0 +1,62 @@
+[
+ {
+  "datei": "b1_formular.png",
+  "zugriff": "personal",
+  "md5": "eab2e188700c549d95de3d603f8d4ad7"
+ },
+ {
+  "datei": "b2_tabelle.png",
+  "zugriff": "alle",
+  "md5": "0986f495977e645a53c2846d27157f58"
+ },
+ {
+  "datei": "b3_diagramm.png",
+  "zugriff": "alle",
+  "md5": "7a5655a845b823d4e483e21d5aff17e0"
+ },
+ {
+  "datei": "b4_aushang.png",
+  "zugriff": "alle",
+  "md5": "63805281a43d146d1bab93b98581319e"
+ },
+ {
+  "datei": "handbuch/arbeit.png",
+  "zugriff": "alle",
+  "md5": "a971652236c562cd8f7ac4de2fb90d5c"
+ },
+ {
+  "datei": "handbuch/buero.png",
+  "zugriff": "alle",
+  "md5": "de931ae9a20882c851143df5b86702a3"
+ },
+ {
+  "datei": "handbuch/einkauf.png",
+  "zugriff": "alle",
+  "md5": "b46822b1fad08c3fff5891447707e6cb"
+ },
+ {
+  "datei": "handbuch/personal.png",
+  "zugriff": "personal",
+  "md5": "562e3598e3ef814d53c844ec74356797"
+ },
+ {
+  "datei": "handbuch/reisen.png",
+  "zugriff": "alle",
+  "md5": "df7e1530afef418a7ad19f45264cd01d"
+ },
+ {
+  "datei": "handbuch/technik.png",
+  "zugriff": "alle",
+  "md5": "d0fd58adaa60c8ec8f60115dc3884593"
+ },
+ {
+  "datei": "handbuch/urlaub.png",
+  "zugriff": "alle",
+  "md5": "7a911cb2fb44bd4426776eb6fd09946c"
+ },
+ {
+  "datei": "handbuch/weiterbildung.png",
+  "zugriff": "alle",
+  "md5": "c11dc354962cc150b933c4b6807672e1"
+ }
+]
