@@ -14,6 +14,7 @@ ersten Aufruf lädt Docling seine Modelle für Layout und OCR herunter.
 import argparse
 import os
 import time
+import warnings
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -55,10 +56,18 @@ def optionen():
     return werte
 
 
+def ohne_fremde_warnungen():
+    """Zwei Warnungen aus Paketen, die Docling nutzt, mit dem vollen Pfad auf deinem
+    Rechner. Für uns ohne Bedeutung, darum aus; alle anderen Warnungen bleiben."""
+    warnings.filterwarnings("ignore", category=SyntaxWarning)
+    warnings.filterwarnings("ignore", message="Using padding='same'", category=UserWarning)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("dateien", nargs="*", default=VORGABE)
     args = parser.parse_args()
+    ohne_fremde_warnungen()
     from docling.datamodel.base_models import InputFormat
     from docling.document_converter import DocumentConverter, ImageFormatOption
 
