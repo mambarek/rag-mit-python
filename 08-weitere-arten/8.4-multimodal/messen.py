@@ -3,7 +3,7 @@ B: Bildfragen, Fragen ohne Antwort und Kontrollfragen Ende-zu-Ende. C: Angriffe 
 Prüfung. Jeder Lauf liest, prüft und indexiert neu.
 
   uv run --extra multimodal python messen.py lauf 1 --neu      # Abschriften neu schreiben
-  uv run --extra multimodal python messen.py lauf 2            # rund 25 Minuten je Lauf
+  uv run --extra multimodal python messen.py lauf 2            # bei uns 12 bis 16 Minuten
   uv run --extra multimodal python messen.py wiederholbarkeit  # dreimal neu abschreiben
   uv run --extra multimodal python messen.py zusammenfassen    # nach drei Läufen
 """

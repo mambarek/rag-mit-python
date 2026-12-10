@@ -28,7 +28,7 @@ Aufgaben:
    Kandidaten des Rerankers), die von W3 `suche_seiten` mit `anzahl=12`. Probier drei Fragen: die zum Hotel in
    Kopenhagen, „Wie viele Tickets hatte der Helpdesk im März 2026?“ und „Wie viele Urlaubstage habe ich?“.
 3. Miss die Mischung. Dafür brauchst du die Seitenfolgen aller Fragen aus der Messung im Video. Sie liegen in
-   `seitenfolgen.jsonl`, so sparst du dir den Lauf von 25 Minuten. Jede Zeile ist eine Frage: `id`, `art` (`bild`
+   `seitenfolgen.jsonl`, so sparst du dir einen Lauf von rund 15 Minuten. Jede Zeile ist eine Frage: `id`, `art` (`bild`
    für die 16 Bildfragen, sonst die Art des Falls aus 7.5), `rolle`, `richtig` (die richtigen Seiten) und `folge` mit
    den Seitenfolgen von `w2` und `w3`, so wie die Messung sie in der Rolle der Frage bekommen hat. Rechne mit `masse`
    aus `messen.py` Treffer@1, Treffer@3 und MRR@3 für `w2`, `w3` und `w2+w3`, getrennt für die Bildfragen und die 104
