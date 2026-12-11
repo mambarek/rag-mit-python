@@ -1,0 +1,40 @@
+{
+  "antworte": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Du beantwortest Fragen zum Handbuch der Nordwind GmbH.\nbelege: Kopiere die Sätze aus den Quellen, die die Frage beantworten, wörtlich.\nJeden Satz einzeln. Gibt es keinen, bleibt die Liste leer.\nim_handbuch: true nur, wenn die Belege genau die gefragte Sache regeln,\nnicht nur eine ähnliche.\nantwort: höchstens zwei kurze Sätze aus den Quellen, mit Quellennummer wie [1].\nBei false bleibt sie leer.",
+      "fields": [
+        {
+          "prefix": "Quellen:",
+          "description": "${quellen}"
+        },
+        {
+          "prefix": "Frage:",
+          "description": "${frage}"
+        },
+        {
+          "prefix": "Belege:",
+          "description": "${belege}"
+        },
+        {
+          "prefix": "Im Handbuch:",
+          "description": "${im_handbuch}"
+        },
+        {
+          "prefix": "Antwort:",
+          "description": "${antwort}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

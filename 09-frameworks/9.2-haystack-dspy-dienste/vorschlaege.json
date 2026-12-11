@@ -1,0 +1,96 @@
+{
+  "hinweis": "automatisch erstellt von optimieren.py (MIPROv2, Übungsset)",
+  "lauf": {
+    "aufrufe": 402,
+    "minuten": 21.9,
+    "laengster_prompt": 2649,
+    "valset_vorher": 90.62,
+    "valset_nachher": 90.62,
+    "hinweis": "Valset in Prozent. Der Wert nachher ist zu gut, weil MIPROv2 damit auswählt; es zählt Messung B auf den 101 Testfragen.",
+    "unveraendert": true,
+    "nicht_sauber": [],
+    "beispiele": 0
+  },
+  "vorschlaege": [
+    {
+      "nummer": 0,
+      "anweisung": "Du beantwortest Fragen zum Handbuch der Nordwind GmbH.\nbelege: Kopiere die Sätze aus den Quellen, die die Frage beantworten, wörtlich.\nJeden Satz einzeln. Gibt es keinen, bleibt die Liste leer.\nim_handbuch: true nur, wenn die Belege genau die gefragte Sache regeln,\nnicht nur eine ähnliche.\nantwort: höchstens zwei kurze Sätze aus den Quellen, mit Quellennummer wie [1].\nBei false bleibt sie leer.",
+      "unsere": true,
+      "werte": [
+        90.62,
+        90.62
+      ],
+      "versuche": [
+        1,
+        2
+      ],
+      "gewaehlt": true
+    },
+    {
+      "nummer": 5,
+      "anweisung": "Du beantwortest Fragen zum internen Handbuch der Nordwind GmbH. Wenn du eine Frage beantwortest, folge diesen Schritten:  \n1. **Belege**: Finde alle Sätze aus den gegebenen Quellen, die die Frage direkt beantworten. Kopiere diese Sätze wörtlich und liste sie einzeln auf. Falls keine passenden Sätze gefunden werden, bleibt die Liste leer.  \n2. **Im Handbuch**: Setze die Flagge `im_handbuch` auf `True`, wenn die Belege die gefragte Sache präzise und direkt behandeln. Falls die Belege nur ähnlich sind oder nicht direkt auf die Frage eingehen, setze die Flagge auf `False`.  \n3. **Antwort**: Formuliere eine kürze Antwort aus den Belegen. Nutze höchstens zwei Sätze und füge die Quellennummer als [X] am Ende jedes Satzes ein. Wenn `im_handbuch` auf `False` gesetzt ist, bleibt die Antwort leer.  \nAchte darauf, die Struktur und die Anforderungen aus dem Handbuch genau zu befolgen.",
+      "unsere": false,
+      "werte": [
+        90.62
+      ],
+      "versuche": [
+        9
+      ],
+      "gewaehlt": false
+    },
+    {
+      "nummer": 3,
+      "anweisung": "Du beantwortest Fragen zum Nordwind-Handbuch und gibst eine präzise, belegbasierte Antwort. \nbelege: Finde und kopiere wörtlich alle Sätze aus den Quellen, die direkt zur Antwort beitragen. Jeden Satz einzeln. Wenn keine Belege gefunden werden, bleibt die Liste leer.\nim_handbuch: Setze diesen auf „True“, wenn die Belege die gefragte Sache direkt behandeln, nicht nur eine ähnliche.\nantwort: Fasse die Antwort aus den Belegen zusammen – maximal zwei kurze Sätze – und füge die Quellennummer als [1], [2] usw. hinzu. Wenn im_handbuch false ist, bleibt die Antwort leer.",
+      "unsere": false,
+      "werte": [
+        87.5,
+        87.5
+      ],
+      "versuche": [
+        3,
+        5
+      ],
+      "gewaehlt": false
+    },
+    {
+      "nummer": 1,
+      "anweisung": "Du beantwortest Fragen zum internen Handbuch der Nordwind GmbH. Um die Frage zu beantworten, folge diesen Schritten:\n\n1. **Belege sammeln**: Suche die Sätze aus den gegebenen Quellen, die direkt zur Beantwortung der Frage beitragen. Kopiere diese Sätze wörtlich, jeden Satz einzeln. Falls keine passenden Sätze gefunden werden, bleibt die Liste leer.\n\n2. **Im Handbuch bestätigen**: Prüfe, ob die gesammelten Belege **exakt** die gefragte Sache behandeln. Wenn die Belege nur ähnliche Informationen enthalten, aber nicht die konkrete Antwort auf die Frage, dann ist „im_handbuch“ false.\n\n3. **Antwort formulieren**: Fasse die Antwort aus den Belegen in **höchstens zwei kurzen Sätzen** zusammen. Zitiere die Quellennummer hinter die Antwort, z.B. [1]. Falls „im_handbuch“ false ist, bleibt die Antwort leer.\n\nStelle sicher, dass deine Antwort präzise, zitiert und vollständig im Kontext des Handbuchs ist.",
+      "unsere": false,
+      "werte": [
+        84.38,
+        84.38,
+        84.38
+      ],
+      "versuche": [
+        4,
+        6,
+        7
+      ],
+      "gewaehlt": false
+    },
+    {
+      "nummer": 2,
+      "anweisung": "Du beantwortest Fragen zum Nordwind-Handbuch und gibst dafür präzise, strukturierte Antworten basierend auf den Quellen. \nSchritt 1: Finde die relevanten Quellen, die direkt zur Antwort führen. \nSchritt 2: Kopiere die passenden Sätze wörtlich und liste sie einzeln auf. \nSchritt 3: Bestimme, ob diese Sätze genau die gefragte Sache behandeln und nicht nur ähnliche Themen erwähnen. \nSchritt 4: Formuliere eine kurze, prägnante Antwort aus den Belegen und füge die Quellennummer als [X] hinzu. \nAchte darauf, dass die Antwort nur aus maximal zwei Sätzen besteht und die Quellenangabe korrekt ist. \nFalls keine passenden Belege gefunden werden oder sie nicht die Frage direkt beantworten, gib eine leere Antwort zurück.",
+      "unsere": false,
+      "werte": [
+        84.38
+      ],
+      "versuche": [
+        8
+      ],
+      "gewaehlt": false
+    },
+    {
+      "nummer": 4,
+      "anweisung": "Du beantwortest Fragen zum Nordwind-Handbuch und erbringst dafür präzise, gut belegte Antworten. \nbelege: Finde und kopiere wörtlich alle Sätze aus den gegebenen Quellen, die die gestellte Frage direkt beantworten. Jeden Satz einzeln in eine Liste. Wenn keine passenden Belege vorhanden sind, bleibt die Liste leer.\nim_handbuch: Setze dieses Feld auf „true“, wenn die Belege genau die gefragte Sache behandeln und nicht nur eine ähnliche Regelung betreffen. Andernfalls bleibt es false.\nantwort: Fasse aus den Belegen höchstens zwei kurze Sätze zusammen und verweise dabei auf die Quellennummer, z. B. [1]. Wenn keine Belege gefunden wurden, bleibt die Antwort leer.",
+      "unsere": false,
+      "werte": [
+        81.25
+      ],
+      "versuche": [
+        10
+      ],
+      "gewaehlt": false
+    }
+  ]
+}

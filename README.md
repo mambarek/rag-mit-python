@@ -127,6 +127,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 8.4 Multimodal (optional) | `08-weitere-arten/8.4-multimodal` | Vier Wege für Seiten als Bild: OCR mit Tesseract, Abschrift durch ein Vision-Modell, Suche im Seitenbild mit Late Interaction (MaxSim), Antwort direkt aus dem Bild; Prüfung je Seite gegen versteckte Anweisungen; Docling als Praxiswerkzeug |
 | 8.5 Memory und CAG (optional) | `08-weitere-arten/8.5-memory-cag` | Cache-Augmented Generation: das ganze Handbuch im Prompt, der Server rechnet den gleichen Anfang nur einmal; ein Gedächtnis über Gespräche als Profil mit festen Feldern, Beleg und Löschen per Befehl; der Store von LangGraph als Praxiswerkzeug |
 | 9.1 Dieselbe Pipeline mit LlamaIndex und LangChain | `09-frameworks/9.1-llamaindex-langchain` | RAG in fünf Zeilen mit den Standardwerten eines Frameworks; unsere Pipeline aus den Bausteinen von LlamaIndex und LangChain, so eingestellt wie wir; ein Mitschnitt zeigt, was wirklich ans Modell geht; alles gemessen gegen unseren Assistenten |
+| 9.2 Haystack, DSPy, fertige RAG-Dienste (optional) | `09-frameworks/9.2-haystack-dspy-dienste` | Eine Netzwache zeigt, wohin ein Framework von sich aus will; unsere Pipeline aus Components von Haystack, Rechtefilter, die beim Aufruf nicht verloren gehen; DSPy mit Signatur statt Prompt; ein Optimierer nur auf eigenen Übungsfragen; alles gemessen gegen unseren Assistenten |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -186,7 +187,18 @@ Sammlung `handbuch_llamaindex` in Qdrant an; `uv run python mit_llamaindex.py au
 `fuenf_zeilen.py` schreibt den Pfad deiner Dateien in jeden Prompt; deine Zahlen können darum leicht vom Video
 abweichen.
 
-Weitere Lektionen (9.2 und Abschnitt 10) kommen mit dem Kurs dazu.
+Lektion 9.2 ist freiwillig und braucht die Gruppe `haystack-dspy`: Haystack und DSPy mit festen Versionen, 17
+Pakete. Hol sie mit `uv sync --extra haystack-dspy`; wer alles mitmacht, nennt alle vier: `uv sync --extra langfuse
+--extra multimodal --extra frameworks --extra haystack-dspy`. Beide Werkzeuge gehen von sich aus ins Netz: Haystack
+sendet Nutzungsdaten, DSPy lädt beim ersten Aufruf eine Preisliste. Die Skripte der Lektion schalten beides vor dem
+Import selbst ab (die zwei Variablen stehen in `.env.example`). Im Ordner der Lektion legt `uv run python
+mit_haystack.py indexieren` eine eigene Sammlung `handbuch_haystack` in Qdrant an; `uv run python mit_haystack.py
+aufraeumen` löscht sie wieder. `optimieren.py` läuft etwa 30 Minuten; `optimiert.json` und `vorschlaege.json` aus
+dem Lauf im Video liegen schon im Ordner, ein neuer Lauf überschreibt sie. `wohin.py` zeigt, was ohne die zwei
+Variablen passiert; es startet nur, wenn `HTTPS_PROXY` und `HTTP_PROXY` auf die Netzwache zeigen (`uv run python
+netzwache.py --protokoll messung/netz.log` in einem zweiten Terminal), die jede Verbindung ablehnt.
+
+Weitere Lektionen (Abschnitt 10) kommen mit dem Kurs dazu.
 
 ## Hinweise
 
