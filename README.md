@@ -125,6 +125,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 8.2 SQL-RAG und Self-Query | `08-weitere-arten/8.2-tabellen` | Fragen an Tabellen in SQLite: Text-to-SQL mit fünf Sicherungen, Filter aus der Frage (Self-Query), eine Weiche hinter dem Handbuch |
 | 8.3 GraphRAG und LightRAG (optional) | `08-weitere-arten/8.3-graph` | Wissensgraph von Hand mit networkx, lokale und globale Suche, LightRAG mit dem Kursmodell; gemessen, wann sich das lohnt |
 | 8.4 Multimodal (optional) | `08-weitere-arten/8.4-multimodal` | Vier Wege für Seiten als Bild: OCR mit Tesseract, Abschrift durch ein Vision-Modell, Suche im Seitenbild mit Late Interaction (MaxSim), Antwort direkt aus dem Bild; Prüfung je Seite gegen versteckte Anweisungen; Docling als Praxiswerkzeug |
+| 8.5 Memory und CAG (optional) | `08-weitere-arten/8.5-memory-cag` | Cache-Augmented Generation: das ganze Handbuch im Prompt, der Server rechnet den gleichen Anfang nur einmal; ein Gedächtnis über Gespräche als Profil mit festen Feldern, Beleg und Löschen per Befehl; der Store von LangGraph als Praxiswerkzeug |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -171,7 +172,13 @@ Lektion 8.4 ist freiwillig und braucht einiges zusätzlich:
 - **Aufräumen:** `uv run --extra multimodal python multimodal.py aufraeumen` löscht die drei Sammlungen von 8.4 in
   Qdrant.
 
-Weitere Lektionen (8.5, Abschnitte 9 und 10) kommen mit dem Kurs dazu.
+Lektion 8.5 ist freiwillig und braucht nichts Neues. `cag.py` prüft, ob das Handbuch in die 4.096 Tokens passt, die
+du im Setup eingestellt hast; stellst du mehr ein, ändere auch `KONTEXT` in `cag.py`.
+Den gleichen Anfang rechnet Ollama ab der zweiten Frage nicht neu; das meldet es als `cached_tokens`. Manche Anbieter
+in der Cloud cachen erst ab einer Mindestlänge des Prompts, dann steht dort 0. Die Profile aus `profil.py` liegen im
+Ordner `profile/` der Lektion und kommen nicht ins Repository.
+
+Weitere Lektionen (Abschnitte 9 und 10) kommen mit dem Kurs dazu.
 
 ## Hinweise
 
