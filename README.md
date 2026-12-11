@@ -126,6 +126,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 8.3 GraphRAG und LightRAG (optional) | `08-weitere-arten/8.3-graph` | Wissensgraph von Hand mit networkx, lokale und globale Suche, LightRAG mit dem Kursmodell; gemessen, wann sich das lohnt |
 | 8.4 Multimodal (optional) | `08-weitere-arten/8.4-multimodal` | Vier Wege für Seiten als Bild: OCR mit Tesseract, Abschrift durch ein Vision-Modell, Suche im Seitenbild mit Late Interaction (MaxSim), Antwort direkt aus dem Bild; Prüfung je Seite gegen versteckte Anweisungen; Docling als Praxiswerkzeug |
 | 8.5 Memory und CAG (optional) | `08-weitere-arten/8.5-memory-cag` | Cache-Augmented Generation: das ganze Handbuch im Prompt, der Server rechnet den gleichen Anfang nur einmal; ein Gedächtnis über Gespräche als Profil mit festen Feldern, Beleg und Löschen per Befehl; der Store von LangGraph als Praxiswerkzeug |
+| 9.1 Dieselbe Pipeline mit LlamaIndex und LangChain | `09-frameworks/9.1-llamaindex-langchain` | RAG in fünf Zeilen mit den Standardwerten eines Frameworks; unsere Pipeline aus den Bausteinen von LlamaIndex und LangChain, so eingestellt wie wir; ein Mitschnitt zeigt, was wirklich ans Modell geht; alles gemessen gegen unseren Assistenten |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -178,7 +179,14 @@ Den gleichen Anfang rechnet Ollama ab der zweiten Frage nicht neu; das meldet es
 in der Cloud cachen erst ab einer Mindestlänge des Prompts, dann steht dort 0. Die Profile aus `profil.py` liegen im
 Ordner `profile/` der Lektion und kommen nicht ins Repository.
 
-Weitere Lektionen (Abschnitte 9 und 10) kommen mit dem Kurs dazu.
+Lektion 9.1 braucht die Gruppe `frameworks`: LlamaIndex und LangChain mit festen Versionen, gut 40 Pakete. Hol sie
+mit `uv sync --extra frameworks`; wer auch 6.4 und 8.4 mitmacht, nennt alle: `uv sync --extra langfuse --extra
+multimodal --extra frameworks`. Im Ordner der Lektion legt `uv run python mit_llamaindex.py indexieren` eine eigene
+Sammlung `handbuch_llamaindex` in Qdrant an; `uv run python mit_llamaindex.py aufraeumen` löscht sie wieder.
+`fuenf_zeilen.py` schreibt den Pfad deiner Dateien in jeden Prompt; deine Zahlen können darum leicht vom Video
+abweichen.
+
+Weitere Lektionen (9.2 und Abschnitt 10) kommen mit dem Kurs dazu.
 
 ## Hinweise
 
