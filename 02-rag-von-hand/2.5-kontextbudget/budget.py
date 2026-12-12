@@ -82,7 +82,7 @@ def abschnitte():
 
 
 def zaehle(tokenizer, text):
-    """So viele Tokens hat der Text, ohne Sonderzeichen am Anfang oder Ende."""
+    """So viele Tokens hat der Text, ohne Sonder-Tokens am Anfang oder Ende."""
     return len(tokenizer.encode(text, add_special_tokens=False).ids)
 
 
@@ -280,7 +280,7 @@ def zeit(client):
             details = getattr(usage, "prompt_tokens_details", None)
             neu = usage.prompt_tokens - (getattr(details, "cached_tokens", 0) or 0)
             print(f"{frage:<41}{k:>3} Stücke {punkt(usage.prompt_tokens):>6} Tokens, "
-                  f"neu {punkt(neu):>5} {sekunden:5.2f} s")
+                  f"neu {punkt(neu):>5} {f'{sekunden:5.2f}'.replace('.', ',')} s")
             if neu > usage.prompt_tokens / 2:
                 zeiten.append(sekunden)
     if all(zeiten for _, zeiten in dauer):
