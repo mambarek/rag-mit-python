@@ -214,8 +214,8 @@ def plaetze(fassung, faelle):
     mit_quelle = [f for f in faelle if f["quellen"]]
     ergebnis = {}
     for i, fall in enumerate(mit_quelle, 1):
-        zeige("suche", i, len(mit_quelle))
         gefunden = fassung.finde(fall["frage"], anzahl=KANDIDATEN)
+        zeige("suche", i, len(mit_quelle))  # erst danach: Warnungen stehen für sich
         ergebnis[fall["id"]] = {"platz": platz(gefunden, set(fall["quellen"])),
                                 "ids": [kennung(s) for s in gefunden],
                                 "verboten": verboten(gefunden)}
