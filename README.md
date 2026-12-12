@@ -108,6 +108,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 3.1 Ein Testset bauen | `03-erst-messen/3.1-testset` | Testfragen von Hand und vom Modell, Prüfskript |
 | 3.2 Retrieval messen | `03-erst-messen/3.2-retrieval` | Trefferquote, MRR und nDCG, Testset mit Alltagsfragen |
 | 3.3 Antworten bewerten mit LLM-Richter | `03-erst-messen/3.3-antworten` | Modell als Richter, Urteil mit Pydantic prüfen, Richter selbst prüfen |
+| 3.4 Eval-Begriffe und Werkzeuge | `03-erst-messen/3.4-eval-begriffe` | optional mit eigener Umgebung: `mit_ragas.py` (vier ragas-Metriken, `aussagen` zeigt die Zwischenschritte), `mit_deepeval.py` (Antworten als pytest-Tests, fünf Metriken); `nebeneinander.py` stellt Richter, ragas und deepeval gegenüber (Ergebnisse in `beispiel/`, läuft ohne die Pakete) |
 | 4.1 Vektordatenbank mit Qdrant | `04-retrieval-verbessern/4.1-qdrant` | Points speichern, gleich gut suchen, mit Filtern suchen |
 | 4.2 Struktur-Chunking mit Herkunftsangabe | `04-retrieval-verbessern/4.2-struktur-chunking` | an Überschriften schneiden, ehrlich gegen feste Länge messen, mit Quelle antworten |
 | 4.3 Hybrid-Suche | `04-retrieval-verbessern/4.3-hybrid-suche` | BM25 von Hand, RRF und gewichtete Fusion messen, Kennungen wie F-24 finden |

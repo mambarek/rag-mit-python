@@ -9,6 +9,9 @@ faelle.txt
 /03-erst-messen/3.3-antworten/antworten.jsonl
 /05-verlaessliche-antworten/5.1-quellenpflicht/antworten.jsonl
 /03-erst-messen/3.3-antworten/urteile*.jsonl
+/03-erst-messen/3.4-eval-begriffe/ragas.jsonl
+/03-erst-messen/3.4-eval-begriffe/deepeval.jsonl
+/03-erst-messen/3.4-eval-begriffe/.deepeval/
 handnoten.jsonl
 experimente.jsonl
 /05-verlaessliche-antworten/5.3-prompt-injection/quarantaene.json
