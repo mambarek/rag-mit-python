@@ -97,6 +97,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | Lektion | Ordner | Inhalt |
 |---|---|---|
 | 1.2 Setup | `01-setup` | Prüfskript für Sprachmodell und Embedding-Modell |
+| 1.3 Was RAG ist und wofür | `01-setup` | `begriffe.py`: Tokens, Kontextfenster, Temperatur und Stichtag am eigenen Modell (lädt beim ersten Start den Tokenizer von qwen3, rund 11 MB) |
 | 2.1 Warum Modelle Fakten erfinden | `02-rag-von-hand/2.1-warum-rag` | dieselbe Frage ohne und mit Wissen |
 | 2.2 Embeddings | `02-rag-von-hand/2.2-embeddings` | Ähnlichkeit messen, Suche im Handbuch |
 | 2.3 Dokumente laden und zerlegen | `02-rag-von-hand/2.3-dokumente` | nach Überschriften und Sätzen zerlegen |
