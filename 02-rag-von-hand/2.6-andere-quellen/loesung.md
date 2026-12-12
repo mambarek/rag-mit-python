@@ -45,6 +45,12 @@ Schwelle 0.7:
 - **0,7** ist zu niedrig. F-24 und F-31 sind zwei verschiedene Formulare. Ihre Sätze sind
   nur nach derselben Vorlage gebaut und darum ähnlich.
 
+Die dritte Verpflegung, aus der Schnittstelle, findet keine der drei Schwellen: Zur
+Word-Datei liegt die Ähnlichkeit bei 0,58, zum PDF bei 0,44. Sie hat nur die Tabelle, ohne
+die Sätze davor und danach, und andere Spaltennamen („Pauschale in Euro: 14“ statt
+„Pauschale: 14 Euro“). So etwas findet ein Vergleich der Buchstaben nicht. Dafür vergleicht
+man die Bedeutung, etwa mit Embeddings.
+
 Hier passt also 0,85. Eine Schwelle prüfst du immer an echten Paaren aus deinen eigenen
 Daten, so wie hier: Lies die Paare knapp über und knapp unter der Schwelle.
 
@@ -58,6 +64,9 @@ das PDF (1. März) und nicht die Word-Datei (1. Februar). Das PDF hat aber die T
 verloren: „Abwesenheit Pauschale mehr als acht Stunden 14 Euro voller Tag 28 Euro“. Die
 Word-Fassung schreibt dieselben Werte mit Spaltennamen. Bei gleichem Inhalt ist also die
 besser lesbare Fassung die bessere Wahl. Bei verschiedenem Inhalt gilt weiter die neuere.
+Die Schnittstelle ist so neu wie das PDF und hat Spaltennamen, aber nur die Tabelle. Den
+Satz, dass die Pauschale bei einem Essen im Hotelpreis gekürzt wird, hat sie nicht. Allein
+würde ich sie darum nicht behalten.
 Deshalb schauen wir ein fast gleiches Paar lieber einmal an, statt es blind zu löschen.
 
 Ein Satz zu `autojunk=False`: Ab 200 Zeichen übergeht `SequenceMatcher` sonst Zeichen, die
