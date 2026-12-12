@@ -1,0 +1,14 @@
+{
+  "stand": "2026-03-01",
+  "besitzer": "Reisestelle",
+  "eintraege": [
+    {
+      "abwesenheit": "mehr als acht Stunden",
+      "betrag_eur": 14
+    },
+    {
+      "abwesenheit": "voller Tag",
+      "betrag_eur": 28
+    }
+  ]
+}
