@@ -103,6 +103,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 2.2 Embeddings | `02-rag-von-hand/2.2-embeddings` | Ähnlichkeit messen, Suche im Handbuch |
 | 2.3 Dokumente laden und zerlegen | `02-rag-von-hand/2.3-dokumente` | nach Überschriften und Sätzen zerlegen |
 | 2.4 Prompt, Antwort, Quellen | `02-rag-von-hand/2.4-antwort` | der erste Wissensassistent mit Quellen |
+| 2.5 Tokens und Kontextbudget | `02-rag-von-hand/2.5-kontextbudget` | `budget.py`: `zaehlen` zeigt, wohin die Tokens im Prompt gehen (lokal gezählt, beim Server geprüft); `stuecke`, `zeit`; `zu-lang` zeigt, was passiert, wenn die Antwort keinen Platz mehr hat; `budget` reserviert Platz für die Antwort und füllt den Rest mit den besten Stücken |
 | 3.1 Ein Testset bauen | `03-erst-messen/3.1-testset` | Testfragen von Hand und vom Modell, Prüfskript |
 | 3.2 Retrieval messen | `03-erst-messen/3.2-retrieval` | Trefferquote, MRR und nDCG, Testset mit Alltagsfragen |
 | 3.3 Antworten bewerten mit LLM-Richter | `03-erst-messen/3.3-antworten` | Modell als Richter, Urteil mit Pydantic prüfen, Richter selbst prüfen |
