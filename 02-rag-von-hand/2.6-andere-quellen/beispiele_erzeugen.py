@@ -53,8 +53,8 @@ FORMULARE = [("F-17", "die Abrechnung der Reisekosten"),
              ("F-24", "den Antrag auf Arbeiten aus dem Ausland"),
              ("F-31", "den Antrag auf Bildungsurlaub")]
 
-HOTELS = ("Stadt;Grenze je Nacht in Euro\n"
-          "Deutschland;120\nHamburg;150\nMünchen;150\nFrankfurt;150\n")
+HOTELS = ("Ort;Grenze je Nacht in Euro\n"
+          "Hamburg;150\nMünchen;150\nFrankfurt;150\nübrige Orte in Deutschland;120\n")
 
 # Menü auf jeder Seite des Intranets; der Crawler in quellen.py folgt diesen Links
 MENUE = """<header><nav><a href="/">Startseite</a> <a href="/reisen.html">Reisen</a>

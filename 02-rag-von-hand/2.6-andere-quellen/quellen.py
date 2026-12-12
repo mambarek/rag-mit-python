@@ -9,6 +9,7 @@
 Aufruf in diesem Ordner: uv run quellen.py pdf
   pdf --roh | pdf --regex   eine Seite roh oder mit dem ersten Regex-Versuch
   messen [roh bereinigt ueberschriften markdown]   wie oft das richtige Stück vorn ist
+  dateien   Word, HTML, Datenbank und Tabelle als Abschnitte
   web    kleine Website: robots.txt, Crawler, Schnittstelle
   alle   alle Quellen zusammen, ohne Duplikate
 """
@@ -554,6 +555,19 @@ def messen(lesarten):
         print(f"{name:<24} {kopf_fuss:>24} {getrennt:>17}")
 
 
+def zeige_dateien():
+    reisen = (BEISPIELE / "web" / "reisen.html").read_text(encoding="utf-8")
+    hotels = lies_tabelle(BEISPIELE / "hotels.csv", "Hotelkosten je Nacht", "Reisestelle")
+    quellen = [lies_word(BEISPIELE / "reisekosten.docx"), lies_html(reisen, "reisen.html"),
+               lies_formulare(BEISPIELE / "nordwind.db"), hotels]
+    for nummer, abschnitte in enumerate(quellen):
+        a = abschnitte[0]
+        datum = f" · Datum {a.datum}" if a.datum else ""
+        print(("\n" if nummer else "") + f"{a.quelle}{datum} · Besitzer {a.besitzer}")
+        for a in abschnitte:
+            drucke(f"{a.titel}: {a.text}")
+
+
 def zeige_web():
     robots = (BEISPIELE / "web" / "robots.txt").read_text(encoding="utf-8")
     print("robots.txt der Website:")
@@ -594,13 +608,7 @@ def zeige_alle():
     weg = [a for a in vorher if a not in nachher]
     doppelt = ", ".join(f"{a.titel} ({a.quelle})" for a in weg)
     print(f"\nzusammen {len(vorher)}, doppelt {len(weg)}: {doppelt}")
-    print(f"bleiben {len(nachher)}\n")
-    beispiele = [("reisekosten.docx", "Verpflegung"), ("nordwind.db", "Formular F-17"),
-                 ("hotels.csv", "Hotelkosten je Nacht")]
-    for quelle, titel in beispiele:
-        a = next(a for a in nachher if (a.quelle, a.titel) == (quelle, titel))
-        print(f"{a.quelle} · {a.titel}")
-        drucke(a.text)
+    print(f"bleiben {len(nachher)}")
 
 
 if __name__ == "__main__":
@@ -610,6 +618,8 @@ if __name__ == "__main__":
         zeige_pdf(weitere[0] if weitere else None)
     elif befehl == "messen" and all(lesart in LESARTEN for lesart in weitere):
         messen(weitere or list(LESARTEN))
+    elif befehl == "dateien":
+        zeige_dateien()
     elif befehl == "web":
         zeige_web()
     elif befehl == "alle":

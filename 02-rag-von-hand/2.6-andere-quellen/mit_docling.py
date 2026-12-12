@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["docling==2.158.0", "numpy==2.5.5", "sentence-transformers==6.3.0"]
 # ///
-"""Optional (Lektion 2.6, Teil 3): dasselbe PDF mit Docling, gemessen mit derselben Suche.
+"""Optional (Lektion 2.6, Teil 5): dasselbe PDF mit Docling, gemessen mit derselben Suche.
 
 Aufruf in diesem Ordner: uv run mit_docling.py
 Der erste Start holt rund 1 GB Pakete und lädt danach die Modelle von Docling.
