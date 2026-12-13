@@ -117,7 +117,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.6 Embedding- und Reranker-Modelle wählen | `04-retrieval-verbessern/4.6-modelle-waehlen` | Kandidaten in `modelle.py`, eine Sammlung je Modell, Läufe mit `--modell` und `--reranker` Frage für Frage gegen bge-m3; `api_modell.py` misst ein Modell hinter einer OpenAI-kompatiblen Schnittstelle; `sparen.py`: weniger Zahlen (Matryoshka), int8 und binär von Hand, binäre Quantisierung in Qdrant mit Rescoring |
 | 4.7 Vektordatenbanken im Vergleich | `04-retrieval-verbessern/4.7-vektordatenbanken` | dieselben Vektoren in FAISS, Chroma und pgvector, jedes Mal gegen die exakte Suche von Hand; IVF neben HNSW (`mit_faiss.py`), Tempo bei 100.000 automatisch erzeugten Vektoren (`tempo.py`), Filter in Chroma und in SQL |
 | 4.8 Hybrid-Suche in Qdrant | `04-retrieval-verbessern/4.8-hybrid-qdrant` | BM25 rechnet der Server (Sparse-Vektor und Volltext-Index), Fusion in der Datenbank gegen unsere aus 4.3, die Konstante k, zusammengesetzte Wörter zerlegen (`zerlegen.py`, freiwillig mit OpenSearch in `mit_opensearch.py`), gelernte Gewichte mit bge-m3 sparse (`m3_sparse.py`) |
-| 4.9 Chunking-Strategien im Vergleich | `04-retrieval-verbessern/4.9-chunking` | acht Arbeitsgesetze als zweiter, größerer Bestand mit 64 Fragen; feste Länge mit Überlappung, rekursiv, semantisch und nach Struktur, alle in Tokens von bge-m3; Größen nur beim gleichen Budget vergleichen; zählen, wie viele Belegsätze zerschnitten werden; neun Vergleiche einzeln und streng (Holm); freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
+| 4.9 Chunking-Strategien im Vergleich | `04-retrieval-verbessern/4.9-chunking` | acht Arbeitsgesetze als zweiter, größerer Bestand mit 64 Fragen; feste Länge mit Überlappung, rekursiv, semantisch und nach Struktur, alle in Tokens von bge-m3; Größen nur beim gleichen Budget vergleichen; zählen, wie viele Belegsätze zerschnitten werden; neun Vergleiche einzeln und streng, Schritt für Schritt; freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
 | 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
@@ -188,7 +188,8 @@ unberührt.
 Lektion 4.9 arbeitet mit einem zweiten Bestand: acht Arbeitsgesetze aus
 [gesetze-im-internet.de](https://www.gesetze-im-internet.de), umgewandelt in Markdown, im Ordner `gesetze/` der
 Lektion (Stand und Herkunft in `QUELLE.txt`; Übungstext, keine Rechtsberatung). Die Fragen in `testset_gesetze.jsonl`
-passen genau zu diesem Stand. `uv run python gesetze_holen.py` lädt die aktuelle Fassung nach `gesetze_neu/` und
+passen genau zu diesem Stand; sie sind automatisch formuliert, Beleg und Anker stehen wörtlich im Gesetz.
+`uv run python gesetze_holen.py` lädt die aktuelle Fassung nach `gesetze_neu/` und
 meldet, was sich geändert hat; `gesetze/` bleibt dabei unverändert. Die Messungen legen in Qdrant die Sammlung
 `chunking` an und überschreiben sie bei jedem Befehl; `handbuch` und `handbuch_hybrid` bleiben, wie sie sind. Jeder
 Befehl von `messen.py` bettet seine Varianten neu ein, das dauert je Variante einige Sekunden, semantisch gut 20.

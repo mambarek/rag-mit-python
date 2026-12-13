@@ -26,7 +26,7 @@ from zerlegen import (
 
 SAMMLUNG = "chunking"
 MODELL = "BAAI/bge-m3"
-BUDGETS = (1100, 2100)  # knapp über den Vielfachen von 128 bis 1.024
+# Budgets in Tokens; 1.100 und 2.100 liegen knapp über den Vielfachen von 128 bis 1.024
 KURVE = (600, 1100, 1600, 2100, 3100, 4100)
 KS = (1, 2, 3, 4, 5, 6, 8)
 KNAPP = 0.005  # so nah an null liegt eine Grenze: das Urteil steht auf der Kippe
@@ -158,14 +158,14 @@ def urteil(alt, neu, mass):
 
 def p_wert(alt, neu, mass):
     """Wie oft landet eine Ziehung auf der anderen Seite der Null? Doppelt, weil wir in
-    beide Richtungen fragen. Klein heißt: Der Unterschied ist kaum Zufall."""
+    beide Richtungen fragen. Klein heißt: Ohne echten Unterschied käme das selten vor."""
     mittel, diff = ziehungen(alt, neu, mass)
     if not diff.any():
         return 1.0
     return float(min(1.0, 2 * min((mittel <= 0).mean(), (mittel >= 0).mean())))
 
 
-def holm(pwerte, alpha=0.05):
+def schrittweise(pwerte, alpha=0.05):
     """Streng bei vielen Vergleichen: der kleinste p-Wert muss unter alpha / m liegen, der
     zweitkleinste unter alpha / (m − 1) und so weiter. Der erste, der scheitert, beendet
     die Reihe."""
@@ -346,9 +346,9 @@ def befehl_anker(m):
 
 
 def urteile(m, gruppe):
-    """Die neun Kernvergleiche. einzeln: Bereich ohne Null; streng: Holm über alle neun."""
+    """Die neun Kernvergleiche. einzeln: Bereich ohne Null; streng: schrittweise."""
     pwerte = [p_wert(m.miss(alt), m.miss(neu), mass) for _, alt, neu, mass in KERN]
-    streng = holm(pwerte)
+    streng = schrittweise(pwerte)
     einzeln = [urteil(m.miss(alt), m.miss(neu), mass).startswith("hält")
                for _, alt, neu, mass in KERN]
     kopf = f"{'Vergleich (neu gegen alt)':<48}{'Maß':>6}{'Unt.':>7}{'p':>8}" \
