@@ -114,6 +114,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.3 Hybrid-Suche | `04-retrieval-verbessern/4.3-hybrid-suche` | BM25 von Hand, RRF und gewichtete Fusion messen, Kennungen wie F-24 finden |
 | 4.4 Reranking mit Cross-Encoder | `04-retrieval-verbessern/4.4-reranking` | Cross-Encoder von Hand, die ersten 10 Kandidaten neu ordnen, Treffer@1 und Zeit messen |
 | 4.5 Experimente vergleichen | `04-retrieval-verbessern/4.5-experimente` | jeden Lauf mit Einstellungen protokollieren, Läufe Frage für Frage vergleichen, Zufall per Bootstrap erkennen |
+| 4.6 Embedding- und Reranker-Modelle wählen | `04-retrieval-verbessern/4.6-modelle-waehlen` | Kandidaten in `modelle.py`, eine Sammlung je Modell, Läufe mit `--modell` und `--reranker` Frage für Frage gegen bge-m3; `api_modell.py` misst ein Modell hinter einer OpenAI-kompatiblen Schnittstelle; `sparen.py`: weniger Zahlen (Matryoshka), int8 und binär von Hand, binäre Quantisierung in Qdrant mit Rescoring |
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
 | 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
@@ -138,6 +139,17 @@ Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/
 
 Ab Lektion 4.4 kommt der Reranker [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3)
 (Apache-2.0, gut 2 GB) dazu. Er lädt beim ersten Start von selbst.
+
+Lektion 4.6 vergleicht weitere Modelle, jedes lädt beim ersten Start von selbst:
+[`Qwen/Qwen3-Embedding-0.6B`](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) und
+[`Qwen/Qwen3-Reranker-0.6B`](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) (Apache-2.0, je gut 1 GB),
+[`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
+(Apache-2.0) und [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small) (MIT),
+je knapp 0,5 GB. [`Qwen/Qwen3-Embedding-4B`](https://huggingface.co/Qwen/Qwen3-Embedding-4B) (Apache-2.0, 8 GB,
+braucht mehr als 8 GB freien Arbeitsspeicher) ist freiwillig. Ohne Grafikeinheit sind das 4B-Modell und der Qwen3-Reranker
+langsam, ein Lauf kann einige Minuten dauern. Jedes Modell bekommt in Qdrant eine eigene Sammlung
+(`handbuch-<modell>`); wer aufräumen will, löscht sie im Dashboard (http://localhost:6333/dashboard).
+`handbuch` selbst bleibt, spätere Lektionen brauchen sie.
 
 Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eigene Schlüssel, `API_KEY_ALLE` und
 `API_KEY_PERSONAL`; wie du sie erzeugst, steht in `.env.example`.
