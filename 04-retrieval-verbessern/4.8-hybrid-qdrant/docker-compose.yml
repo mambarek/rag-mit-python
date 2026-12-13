@@ -1,0 +1,18 @@
+# OpenSearch für Lektion 4.8, freiwilliger Teil. Alles in diesem Ordner:
+# Starten:        docker compose up -d       das Image braucht gut 1,3 GB auf der Platte
+# Anhalten:       docker compose stop
+# Alles löschen:  docker compose down        nur OpenSearch, Qdrant bleibt unberührt
+
+name: kurs-opensearch
+
+services:
+  opensearch:
+    image: opensearchproject/opensearch:3.10.1
+    container_name: opensearch
+    ports:
+      - "127.0.0.1:9200:9200"  # nur auf diesem Rechner
+    environment:
+      discovery.type: single-node              # ein einzelner Server genügt
+      DISABLE_SECURITY_PLUGIN: "true"          # ohne Anmeldung: nur lokal, nur für den Kurs
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m  # 512 MB Arbeitsspeicher für Java

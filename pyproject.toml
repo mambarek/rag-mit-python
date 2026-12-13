@@ -1,7 +1,7 @@
 [project]
 name = "rag-mit-python"
 version = "1.0.0"
-description = "Code zum Udemy-Kurs „RAG mit Python: vom Prototyp zum messbaren KI-Assistenten“"
+description = "Code zum Udemy-Kurs „RAG von A bis Z: Retrieval-Augmented Generation meistern“"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi==0.165.2",

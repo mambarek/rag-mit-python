@@ -116,7 +116,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.5 Experimente vergleichen | `04-retrieval-verbessern/4.5-experimente` | jeden Lauf mit Einstellungen protokollieren, Läufe Frage für Frage vergleichen, Zufall per Bootstrap erkennen |
 | 4.6 Embedding- und Reranker-Modelle wählen | `04-retrieval-verbessern/4.6-modelle-waehlen` | Kandidaten in `modelle.py`, eine Sammlung je Modell, Läufe mit `--modell` und `--reranker` Frage für Frage gegen bge-m3; `api_modell.py` misst ein Modell hinter einer OpenAI-kompatiblen Schnittstelle; `sparen.py`: weniger Zahlen (Matryoshka), int8 und binär von Hand, binäre Quantisierung in Qdrant mit Rescoring |
 | 4.7 Vektordatenbanken im Vergleich | `04-retrieval-verbessern/4.7-vektordatenbanken` | dieselben Vektoren in FAISS, Chroma und pgvector, jedes Mal gegen die exakte Suche von Hand; IVF neben HNSW (`mit_faiss.py`), Tempo bei 100.000 automatisch erzeugten Vektoren (`tempo.py`), Filter in Chroma und in SQL |
-| 4.8 Hybrid-Suche in Qdrant | `04-retrieval-verbessern/4.8-hybrid-qdrant` | BM25 rechnet der Server (Sparse-Vektor und Volltext-Index), Fusion in der Datenbank gegen unsere aus 4.3, die Konstante k, zusammengesetzte Wörter zerlegen (`zerlegen.py`), gelernte Gewichte mit bge-m3 sparse (`m3_sparse.py`) |
+| 4.8 Hybrid-Suche in Qdrant | `04-retrieval-verbessern/4.8-hybrid-qdrant` | BM25 rechnet der Server (Sparse-Vektor und Volltext-Index), Fusion in der Datenbank gegen unsere aus 4.3, die Konstante k, zusammengesetzte Wörter zerlegen (`zerlegen.py`, freiwillig mit OpenSearch in `mit_opensearch.py`), gelernte Gewichte mit bge-m3 sparse (`m3_sparse.py`) |
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
 | 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
@@ -177,6 +177,12 @@ Teil 6 nutzt die gelernten Gewichte von bge-m3: `m3_sparse.py` lädt beim ersten
 (3,5 KB) aus dem offiziellen Modell-Repo, einmal mit Netz. Wer `HF_HUB_OFFLINE=1` gesetzt hat, startet diesen ersten
 Lauf ohne die Variable. Je nach Rechner (Grafikeinheit oder nur CPU) können einzelne Plätze und damit die Zahlen um
 eine Frage abweichen.
+Teil 6 ist freiwillig und zeigt den Zerleger von OpenSearch. Es läuft in Docker mit einer eigenen
+`docker-compose.yml` im Ordner der Lektion; starte dort `docker compose up -d`. Das Image braucht gut 1,3 GB, der
+Server 512 MB Arbeitsspeicher für Java. Er ist nur auf deinem Rechner erreichbar (Port 9200) und läuft ohne Anmeldung,
+nur für den Kurs. Läuft OpenSearch woanders, setze `OPENSEARCH_URL` (Zeile in `.env.example`). Stoppen mit
+`docker compose stop`, alles löschen mit `docker compose down`, beides im Ordner der Lektion; Qdrant bleibt davon
+unberührt.
 
 Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eigene Schlüssel, `API_KEY_ALLE` und
 `API_KEY_PERSONAL`; wie du sie erzeugst, steht in `.env.example`.
