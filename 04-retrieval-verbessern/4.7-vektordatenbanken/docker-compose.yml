@@ -1,0 +1,23 @@
+# Postgres mit pgvector für Lektion 4.7, freiwillig. Alles in diesem Ordner:
+# Starten:        docker compose up -d       das Image braucht gut 500 MB auf der Platte
+# Anhalten:       docker compose stop        die Daten bleiben im Volume pgvector_daten
+# Alles löschen:  docker compose down -v     nur pgvector; Qdrant liegt in der Datei im Kursordner
+
+name: kurs-pgvector
+
+services:
+  pgvector:
+    image: pgvector/pgvector:1.0.0-pg18
+    container_name: pgvector
+    ports:
+      - "127.0.0.1:5433:5432"  # nur auf diesem Rechner; 5433, falls 5432 schon belegt ist
+    environment:  # Zugang nur für den Kurs
+      POSTGRES_USER: kurs
+      POSTGRES_PASSWORD: kurs
+      POSTGRES_DB: kurs
+    volumes:
+      - pgvector_daten:/var/lib/postgresql  # ab Postgres 18 dieser Pfad, nicht mehr .../data
+
+volumes:
+  pgvector_daten:
+    name: pgvector_daten

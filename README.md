@@ -115,6 +115,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.4 Reranking mit Cross-Encoder | `04-retrieval-verbessern/4.4-reranking` | Cross-Encoder von Hand, die ersten 10 Kandidaten neu ordnen, Treffer@1 und Zeit messen |
 | 4.5 Experimente vergleichen | `04-retrieval-verbessern/4.5-experimente` | jeden Lauf mit Einstellungen protokollieren, Läufe Frage für Frage vergleichen, Zufall per Bootstrap erkennen |
 | 4.6 Embedding- und Reranker-Modelle wählen | `04-retrieval-verbessern/4.6-modelle-waehlen` | Kandidaten in `modelle.py`, eine Sammlung je Modell, Läufe mit `--modell` und `--reranker` Frage für Frage gegen bge-m3; `api_modell.py` misst ein Modell hinter einer OpenAI-kompatiblen Schnittstelle; `sparen.py`: weniger Zahlen (Matryoshka), int8 und binär von Hand, binäre Quantisierung in Qdrant mit Rescoring |
+| 4.7 Vektordatenbanken im Vergleich | `04-retrieval-verbessern/4.7-vektordatenbanken` | dieselben Vektoren in FAISS, Chroma und pgvector, jedes Mal gegen die exakte Suche von Hand; IVF neben HNSW (`mit_faiss.py`), Tempo bei 100.000 automatisch erzeugten Vektoren (`tempo.py`), Filter in Chroma und in SQL |
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
 | 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
@@ -150,6 +151,24 @@ braucht mehr als 8 GB freien Arbeitsspeicher) ist freiwillig. Ohne Grafikeinheit
 langsam, ein Lauf kann einige Minuten dauern. Jedes Modell bekommt in Qdrant eine eigene Sammlung
 (`handbuch-<modell>`); wer aufräumen will, löscht sie im Dashboard (http://localhost:6333/dashboard).
 `handbuch` selbst bleibt, spätere Lektionen brauchen sie.
+
+Lektion 4.7 vergleicht Vektordatenbanken. Chroma und pgvector nachzumachen ist freiwillig; für den Vergleich reicht
+auch das Zuschauen. Wer mitmacht, braucht die Gruppe `vektordatenbanken`: FAISS, Chroma und den Zugang zu Postgres
+mit pgvector, 25 Pakete. Hol sie mit `uv sync --extra vektordatenbanken`. `uv sync` entfernt jedes Extra, das du
+nicht nennst; wer auch andere freiwillige Lektionen mitmacht, nennt alle Gruppen. Ohne `sync` geht auch jedes Mal
+`uv run --extra vektordatenbanken python …`. FAISS 1.15.1 läuft auf macOS ab Version 14. Chroma speichert im Ordner
+`chroma_daten/` der Lektion (nicht im Repository); das Skript schaltet die Nutzungsdaten ab, die ältere Versionen
+von Chroma senden. Für pgvector liegt eine eigene `docker-compose.yml` im Ordner der Lektion; starte dort:
+```bash
+docker compose up -d
+```
+Dann läuft Postgres 18 mit pgvector 1.0.0, nur auf deinem Rechner erreichbar, an Port 5433 (falls auf 5432 schon ein
+Postgres läuft). Das Image braucht gut 500 MB. Benutzer, Passwort und Datenbank heißen `kurs`, nur für den Kurs.
+Läuft dein Postgres woanders, setze `PG_URL` (Zeile in `.env.example`). Stoppen mit `docker compose stop`, alles
+löschen mit `docker compose down -v`, beides im Ordner der Lektion; Qdrant bleibt davon unberührt. Wer selbst mit
+psycopg weitermisst: psycopg bereitet eine Abfrage ab der sechsten Ausführung auf dem Server vor. In unserer Probe
+wirkte ein späteres `SET enable_seqscan = off` auf derselben Verbindung danach nicht mehr. `mit_pgvector.py` setzt
+Einstellungen darum gleich beim Verbinden, mit einer eigenen Verbindung je Einstellung.
 
 Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eigene Schlüssel, `API_KEY_ALLE` und
 `API_KEY_PERSONAL`; wie du sie erzeugst, steht in `.env.example`.
@@ -197,23 +216,23 @@ Den gleichen Anfang rechnet Ollama ab der zweiten Frage nicht neu; das meldet es
 in der Cloud cachen erst ab einer Mindestlänge des Prompts, dann steht dort 0. Die Profile aus `profil.py` liegen im
 Ordner `profile/` der Lektion und kommen nicht ins Repository.
 
-Lektion 9.1 braucht die Gruppe `frameworks`: LlamaIndex und LangChain mit festen Versionen, gut 40 Pakete. Hol sie
-mit `uv sync --extra frameworks`; wer auch 6.4 und 8.4 mitmacht, nennt alle: `uv sync --extra langfuse --extra
-multimodal --extra frameworks`. Im Ordner der Lektion legt `uv run python mit_llamaindex.py indexieren` eine eigene
-Sammlung `handbuch_llamaindex` in Qdrant an; `uv run python mit_llamaindex.py aufraeumen` löscht sie wieder.
-`fuenf_zeilen.py` schreibt den Pfad deiner Dateien in jeden Prompt; deine Zahlen können darum leicht vom Video
-abweichen.
+Lektion 9.1 braucht die Gruppe `frameworks`: LlamaIndex und LangChain mit festen Versionen, gut 40 Pakete. Hol sie mit
+`uv sync --extra frameworks`; wer auch 4.7, 6.4 und 8.4 mitmacht, nennt alle: `uv sync --extra vektordatenbanken
+--extra langfuse --extra multimodal --extra frameworks`. Im Ordner der Lektion legt `uv run python mit_llamaindex.py
+indexieren` eine eigene Sammlung `handbuch_llamaindex` in Qdrant an; `uv run python mit_llamaindex.py aufraeumen`
+löscht sie wieder. `fuenf_zeilen.py` schreibt den Pfad deiner Dateien in jeden Prompt; deine Zahlen können darum
+leicht vom Video abweichen.
 
-Lektion 9.2 ist freiwillig und braucht die Gruppe `haystack-dspy`: Haystack und DSPy mit festen Versionen, 17
-Pakete. Hol sie mit `uv sync --extra haystack-dspy`; wer alles mitmacht, nennt alle vier: `uv sync --extra langfuse
---extra multimodal --extra frameworks --extra haystack-dspy`. Beide Werkzeuge gehen von sich aus ins Netz: Haystack
-sendet Nutzungsdaten, DSPy lädt beim ersten Aufruf eine Preisliste. Die Skripte der Lektion schalten beides vor dem
-Import selbst ab (die zwei Variablen stehen in `.env.example`). Im Ordner der Lektion legt `uv run python
-mit_haystack.py indexieren` eine eigene Sammlung `handbuch_haystack` in Qdrant an; `uv run python mit_haystack.py
-aufraeumen` löscht sie wieder. `optimieren.py` läuft etwa 30 Minuten; `optimiert.json` und `vorschlaege.json` aus
-dem Lauf im Video liegen schon im Ordner, ein neuer Lauf überschreibt sie. `wohin.py` zeigt, was ohne die zwei
-Variablen passiert; es startet nur, wenn `HTTPS_PROXY` und `HTTP_PROXY` auf die Netzwache zeigen (`uv run python
-netzwache.py --protokoll messung/netz.log` in einem zweiten Terminal), die jede Verbindung ablehnt.
+Lektion 9.2 ist freiwillig und braucht die Gruppe `haystack-dspy`: Haystack und DSPy mit festen Versionen, 17 Pakete.
+Hol sie mit `uv sync --extra haystack-dspy`; wer alles mitmacht, nennt alle fünf: `uv sync --extra vektordatenbanken
+--extra langfuse --extra multimodal --extra frameworks --extra haystack-dspy`. Beide Werkzeuge gehen von sich aus ins
+Netz: Haystack sendet Nutzungsdaten, DSPy lädt beim ersten Aufruf eine Preisliste. Die Skripte der Lektion schalten
+beides vor dem Import selbst ab (die zwei Variablen stehen in `.env.example`). Im Ordner der Lektion legt `uv run
+python mit_haystack.py indexieren` eine eigene Sammlung `handbuch_haystack` in Qdrant an; `uv run python
+mit_haystack.py aufraeumen` löscht sie wieder. `optimieren.py` läuft etwa 30 Minuten; `optimiert.json` und
+`vorschlaege.json` aus dem Lauf im Video liegen schon im Ordner, ein neuer Lauf überschreibt sie. `wohin.py` zeigt,
+was ohne die zwei Variablen passiert; es startet nur, wenn `HTTPS_PROXY` und `HTTP_PROXY` auf die Netzwache zeigen
+(`uv run python netzwache.py --protokoll messung/netz.log` in einem zweiten Terminal), die jede Verbindung ablehnt.
 
 Weitere Lektionen (Abschnitt 10) kommen mit dem Kurs dazu.
 

@@ -48,6 +48,12 @@ haystack-dspy = [  # Lektion 9.2, optional
     "sentence-transformers-haystack==2.2.0",
     "dspy[optuna]==3.5.0",  # optuna braucht MIPROv2
 ]
+vektordatenbanken = [  # Lektion 4.7, optional
+    "chromadb==1.5.9",
+    "faiss-cpu==1.15.1",  # 1.16 gibt es für macOS erst ab Version 15
+    "pgvector==0.5.1",
+    "psycopg[binary]==3.3.10",
+]
 
 [tool.uv]
 package = false
