@@ -1,0 +1,23 @@
+Quelle der Gesetzestexte in diesem Ordner
+
+Herkunft:  https://www.gesetze-im-internet.de/<kürzel>/xml.zip
+Abgerufen: 13.12.2026
+Umgewandelt mit gesetze_holen.py in Markdown (# Gesetz, ## Abschnitt, ### § n Titel, Absätze).
+
+Gekürzt: ohne Eingangsformel, Inhaltsübersicht, Fußnoten, weggefallene Paragraphen und Anlagen.
+Die Seite bezeichnet die Texte als nicht amtliche Fassung.
+
+Stand laut XML:
+  arbzg.md        Arbeitszeitgesetz                 geändert 23.10.2024
+  burlg.md        Bundesurlaubsgesetz               geändert 20.4.2013
+  entgfg.md       Entgeltfortzahlungsgesetz         geändert 12.5.2026
+  kschg.md        Kündigungsschutzgesetz            Neufassung 1969, Stand 2026
+  muschg_2018.md  Mutterschutzgesetz                geändert 22.12.2025
+  nachwg.md       Nachweisgesetz                    geändert 23.10.2024
+  pflegezg.md     Pflegezeitgesetz                  geändert 22.12.2025
+  tzbfg.md        Teilzeit- und Befristungsgesetz   geändert 20.7.2022
+
+Gesetze sind amtliche Werke und nach § 5 Abs. 1 UrhG gemeinfrei.
+
+Übungstext für den Kurs, keine Rechtsberatung. Für verbindliche Auskünfte gilt die amtliche
+Fassung im Bundesgesetzblatt.
