@@ -51,6 +51,10 @@ rekursiv 256 ohne Satz gegen rekursiv 256: MRR -0.01  kann Zufall sein
 - Beim MRR kann der Unterschied Zufall sein. Gezählt ist dagegen sicher: 10 Antworten kommen nur noch halb an. Das ist
   die Standardliste von LangChain (Absätze, Zeilen, Wörter); bei kleinen Stücken lohnt es sich, Satzgrenzen
   dazuzunehmen.
+- Nebenbei: Beim Budget von 2.100 Tokens kommt rekursiv 128 mit Satzebene auf 0,94, mehr als jede Variante im Video
+  (dort höchstens 0,91). Ein Urteil haben wir dafür nicht gerechnet. Die Zahl passt aber zum Merksatz der Lektion:
+  Solange kein Satz zerschnitten wird, nutzen auch kleine Stücke ein festes Budget gut, weil mehr von ihnen
+  hineinpassen.
 
 ## Aufgabe 3: Das Perzentil beim semantischen Zerlegen
 
