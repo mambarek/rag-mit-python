@@ -1,6 +1,6 @@
 # RAG mit Python
 
-Code zum Udemy-Kurs **„RAG mit Python: vom Prototyp zum messbaren KI-Assistenten“**.
+Code zum Udemy-Kurs **„RAG von A bis Z: Retrieval-Augmented Generation meistern“**.
 
 Im Kurs baust du Schritt für Schritt einen Assistenten, der Fragen zu eigenen Dokumenten beantwortet: mit Quellen,
 mit einem ehrlichen „Das steht nicht im Handbuch“ und mit messbarer Qualität. Als Beispiel dient das Handbuch der
