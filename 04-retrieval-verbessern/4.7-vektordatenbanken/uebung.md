@@ -5,8 +5,8 @@ Aufgabe 3 braucht Postgres: Starte es in diesem Ordner mit `docker compose up -d
 
 ## Aufgabe 1: IVF mit acht Listen
 
-Im Video hatte IVF vier Listen. Mit zwei davon blieb Treffer@1 wie bei der exakten Suche, aber zwei Fragen haben ihr
-Stück ganz verloren. Wie ist das bei acht Listen?
+Im Video hatte IVF vier Listen. Mit zwei davon stand Treffer@1 wieder bei 0,87, das Urteil sagte „kann Zufall sein“,
+und zwei Fragen haben ihr Stück ganz verloren. Wie ist das bei acht Listen?
 
 1. Teile die 47 Stücke in acht Listen und durchsuche nacheinander 1, 2, 3, 4 und 8 davon.
 2. Wie viele Fragen verlieren jeweils ihr Stück (Spalte `ohne`), und was sagt das Urteil?

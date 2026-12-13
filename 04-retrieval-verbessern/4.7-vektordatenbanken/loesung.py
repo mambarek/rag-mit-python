@@ -13,7 +13,7 @@ FRAGE = "Wie lange ist die Kündigungsfrist?"
 
 
 def in_postgres(con, frage, quellen, k=3):
-    """= ANY: die Quelle steht in der Liste; psycopg macht aus der Python-Liste ein Array."""
+    """= ANY: Quelle steht in der Liste; psycopg macht aus der Python-Liste ein Array."""
     sql = ("SELECT quelle, 1 - (embedding <=> %(frage)s) FROM stuecke "
            "WHERE quelle = ANY(%(quellen)s) ORDER BY embedding <=> %(frage)s LIMIT %(k)s")
     return con.execute(sql, {"frage": frage, "quellen": quellen, "k": k}).fetchall()
