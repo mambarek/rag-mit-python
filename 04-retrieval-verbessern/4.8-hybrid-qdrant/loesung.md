@@ -68,10 +68,17 @@ RRF Gewichte 4/1       0.86 0.94 0.91  kein Unterschied  kann Zufall sein
 - 0,8 und 0,2 bedeuten bei RRF etwas anderes als in der gewichteten Fusion. Dort mischen sie die Scores, die wir auf
   null bis eins gebracht haben. Bei RRF strecken sie die Plätze: Qdrant teilt den Platz durch das Gewicht, bevor es
   k dazuzählt. Darum geben 0,8/0,2 und 4/1 trotz gleichem Verhältnis verschiedene Ergebnisse.
-- Die Zeile „Qdrant-RRF (k=2)“ hat 0,96 bei Treffer@3, weil bei der Frage „Wie früh muss ich sagen, dass ich zwei
-  Wochen weg will?“ zwei Stücke denselben Score haben, auf Platz 3 und 4, und wir bei Gleichstand die kleinere Nummer
-  zuerst nehmen. Ohne diese Regel kommt mal 0,94, mal 0,96 heraus. Bei „Wer bezahlt meinen Bürostuhl zuhause?“ teilen
-  sich Platz 2 und 3 einen Score; das ändert nur den MRR.
+- Die Zeile „Qdrant-RRF (k=2)“ zeigt bei Treffer@3 mal 0,96, mal 0,94, je nachdem, wie Qdrant die Sammlung beim
+  letzten Anlegen geordnet hat. Grund ist die Frage „Wie früh muss ich sagen, dass ich zwei Wochen weg will?“: In der
+  BM25-Vor-Suche haben „Erholungsurlaub“ und „Dienstreise beantragen“ genau denselben Score, auf Platz 2 und 3. Welches
+  vorn steht, legt Qdrant beim Anlegen fest, und das wechselt von Mal zu Mal. Steht „Erholungsurlaub“ vorn, teilt es
+  sich in der Fusion Platz 3 und 4 mit „Elternzeit“, und unsere Regel (bei Gleichstand die kleinere Nummer zuerst)
+  setzt es auf Platz 3. Sonst landet es auf Platz 6.
+- Unsere Regel ordnet also nur die fertige Liste. Damit ist das Ergebnis für eine Sammlung wiederholbar; ohne sie würde
+  „Erholungsurlaub“ sogar von Abfrage zu Abfrage zwischen Platz 3 und 4 wechseln. Was der Server in den Vor-Suchen
+  ordnet, erreicht sie nicht. Das Urteil gegen die gewichtete Fusion heißt darum bei Treffer@3 „kann Zufall sein“ oder
+  „kein Unterschied“; beim MRR (0,89) heißt es in beiden Fällen „hält“. Nachgerechnet mit allen Reihenfolgen, die bei
+  Gleichstand möglich sind: Nur diese eine Frage wechselt ihren Platz.
 
 ## Aufgabe 4: Reisekostenabrechnung
 
