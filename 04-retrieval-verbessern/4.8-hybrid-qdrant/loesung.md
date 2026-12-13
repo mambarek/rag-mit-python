@@ -68,9 +68,10 @@ RRF Gewichte 4/1       0.86 0.94 0.91  kein Unterschied  kann Zufall sein
 - 0,8 und 0,2 bedeuten bei RRF etwas anderes als in der gewichteten Fusion. Dort mischen sie die Scores, die wir auf
   null bis eins gebracht haben. Bei RRF strecken sie die Plätze: Qdrant teilt den Platz durch das Gewicht, bevor es
   k dazuzählt. Darum geben 0,8/0,2 und 4/1 trotz gleichem Verhältnis verschiedene Ergebnisse.
-- Die Zeile „Qdrant-RRF (k=2)“ hat 0,96 bei Treffer@3, weil bei der Frage „Wer bezahlt meinen Bürostuhl zuhause?“ zwei
-  Stücke denselben Score haben und wir bei Gleichstand die kleinere Nummer zuerst nehmen. Ohne diese Regel kommt mal
-  0,94, mal 0,96 heraus.
+- Die Zeile „Qdrant-RRF (k=2)“ hat 0,96 bei Treffer@3, weil bei der Frage „Wie früh muss ich sagen, dass ich zwei
+  Wochen weg will?“ zwei Stücke denselben Score haben, auf Platz 3 und 4, und wir bei Gleichstand die kleinere Nummer
+  zuerst nehmen. Ohne diese Regel kommt mal 0,94, mal 0,96 heraus. Bei „Wer bezahlt meinen Bürostuhl zuhause?“ teilen
+  sich Platz 2 und 3 einen Score; das ändert nur den MRR.
 
 ## Aufgabe 4: Reisekostenabrechnung
 
