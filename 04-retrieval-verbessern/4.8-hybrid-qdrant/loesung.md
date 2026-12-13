@@ -64,6 +64,8 @@ RRF Gewichte 4/1       0.86 0.94 0.91  kein Unterschied  kann Zufall sein
 ```
 
 - Mit Gewichten kommt RRF näher heran (MRR 0,92 statt 0,89); der Abstand zur gewichteten Fusion kann Zufall sein.
+  Auch diese Zeilen rechnet Qdrant und hängen am Gleichstand unten: Bei 4/1 steht Treffer@1 mal bei 0,86, mal bei
+  0,87.
   Besser ist RRF mit Gewichten damit nicht belegt, nur nicht mehr messbar schlechter.
 - 0,8 und 0,2 bedeuten bei RRF etwas anderes als in der gewichteten Fusion. Dort mischen sie die Scores, die wir auf
   null bis eins gebracht haben. Bei RRF strecken sie die Plätze: Qdrant teilt den Platz durch das Gewicht, bevor es
@@ -103,5 +105,5 @@ m3        1.   0.13  Reisekosten abrechnen (reisen.md)
   `teile("reisekostenabrechnung", ws)` gibt eine leere Liste, denn „abrechnung“ kommt im Handbuch nicht vor (nur
   „abrechnen“). Geändert haben sich die Stücke: An andere Wörter wurden Teile angehängt, die Stücke sind länger, und
   BM25 rechnet mit anderen Längen. Das Stück „Kurse buchen“ rutscht dadurch knapp hinter „Reisekosten abrechnen“.
-- Lehre: Eine Zerlegung aus dem eigenen Wortschatz kennt nur Wörter, die schon dastehen. Ein Wörterbuch für die ganze
-  Sprache, wie es die Zerleger in Elasticsearch und OpenSearch nutzen, hätte „Abrechnung“ gekannt.
+- Lehre: Eine Zerlegung aus dem eigenen Wortschatz kennt nur Wörter, die schon dastehen. Ein größeres Wörterbuch, wie
+  man es den Zerlegern in Elasticsearch und OpenSearch mitgibt, hätte „Abrechnung“ gekannt.
