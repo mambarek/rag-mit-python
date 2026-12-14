@@ -118,6 +118,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.7 Vektordatenbanken im Vergleich | `04-retrieval-verbessern/4.7-vektordatenbanken` | dieselben Vektoren in FAISS, Chroma und pgvector, jedes Mal gegen die exakte Suche von Hand; IVF neben HNSW (`mit_faiss.py`), Tempo bei 100.000 automatisch erzeugten Vektoren (`tempo.py`), Filter in Chroma und in SQL |
 | 4.8 Hybrid-Suche in Qdrant | `04-retrieval-verbessern/4.8-hybrid-qdrant` | BM25 rechnet der Server (Sparse-Vektor und Volltext-Index), Fusion in der Datenbank gegen unsere aus 4.3, die Konstante k, zusammengesetzte Wörter zerlegen (`zerlegen.py`, freiwillig mit OpenSearch in `mit_opensearch.py`), gelernte Gewichte mit bge-m3 sparse (`m3_sparse.py`) |
 | 4.9 Chunking-Strategien im Vergleich | `04-retrieval-verbessern/4.9-chunking` | acht Arbeitsgesetze als zweiter, größerer Bestand mit 64 Fragen; feste Länge mit Überlappung, rekursiv, semantisch und nach Struktur, alle in Tokens von bge-m3; Größen nur beim gleichen Budget vergleichen; zählen, wie viele Belegsätze zerschnitten werden; neun Vergleiche einzeln und streng, Schritt für Schritt; freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
+| 4.10 Mehr Kontext je Stück | `04-retrieval-verbessern/4.10-mehr-kontext` | klein suchen, groß liefern (Parent-Child, in Qdrant mit Gruppen und Lookup), Satzfenster, Kontextsätze vom Sprachmodell (Contextual Retrieval); alle beim gleichen Budget mit derselben Lieferregel, dazu zählen, ob der Satz vor und nach dem Beleg mitkommt; freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
 | 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
@@ -194,6 +195,14 @@ meldet, was sich geändert hat; `gesetze/` bleibt dabei unverändert. Die Messun
 `chunking` an und überschreiben sie bei jedem Befehl; `handbuch` und `handbuch_hybrid` bleiben, wie sie sind. Jeder
 Befehl von `messen.py` bettet seine Varianten neu ein, das dauert je Variante einige Sekunden, semantisch gut 20.
 `werkzeuge.py` braucht die Gruppe `frameworks` (siehe Lektion 9.1).
+
+Lektion 4.10 nutzt die Gesetze, das Testset und den Code aus 4.9; ihre Messungen legen in Qdrant die Sammlungen
+`kontext_messung`, `kontext_kinder` und `kontext_eltern` an und überschreiben sie bei jedem Befehl. Die
+Kontextsätze liegen fertig in `kontexte.jsonl`, automatisch erzeugt mit qwen3:8b und nicht von Hand geprüft. Wer sie
+mit dem eigenen Modell neu erzeugt (`uv run python kontextsaetze.py erzeugen`, mit `LLM_*` aus `.env`), bekommt
+eine eigene Datei je Modell, etwa `kontexte_qwen3-8b.jsonl`; nach einem Abbruch geht es mit den fehlenden weiter.
+Gemessen wird immer mit `kontexte.jsonl`: Kopiere deine Datei darüber, um mit ihr zu messen;
+`git checkout kontexte.jsonl` im Ordner der Lektion holt die mitgelieferte zurück.
 
 Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eigene Schlüssel, `API_KEY_ALLE` und
 `API_KEY_PERSONAL`; wie du sie erzeugst, steht in `.env.example`.
