@@ -136,7 +136,7 @@ URTEILE = {
 
 
 def urteilszeile(d: Daten, etikett: str, alt: str, neu: str, mass: str) -> str:
-    """„K1 klein Mitte gegen klein vorn: richtig -0.21, hält (+2/−13)“: in Klammern, bei wie
+    """„K1 klein Mitte gegen klein vorn: richtig -0.17, hält (+2/−13)“: in Klammern, bei wie
     vielen Fragen neu besser und bei wie vielen schlechter ist."""
     v = vergleich(d, alt, neu, mass)
     return (f"{etikett} {neu} gegen {alt}: {mass} {unterschied(v.unterschied)}, "

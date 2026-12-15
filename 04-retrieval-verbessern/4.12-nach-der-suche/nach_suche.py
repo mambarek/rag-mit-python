@@ -48,7 +48,7 @@ NEU = ("Neu erzeugen: uv run python nach_suche.py erzeugen\n"
        "Danach urteilen (richter.py urteilen), dann messen (vergleich.py).")
 ZEILE_BEISPIEL = 36  # Zeile im Testset: Wie viele Wochen vor der Geburt …?
 
-# Die Regeln aus 4.10, wörtlich.
+# Die Regeln aus 2.4, hier für die Arbeitsgesetze.
 REGELN = """Du beantwortest Fragen zu deutschen Arbeitsgesetzen.
 Nutze nur die Quellen. Nenne hinter jeder Aussage die Quellennummer, zum Beispiel [1].
 Steht die Antwort nicht in den Quellen, sage: Das steht nicht in den Quellen.
