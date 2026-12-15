@@ -52,7 +52,6 @@ def stand_von(assistent):
     return fingerabdruck(modell, REGELN, extra, K, RERANKER, ids)[:16]
 
 
-
 def alte_eintraege(zahl):
     return "1 alter Eintrag" if zahl == 1 else f"{zahl} alte Einträge"
 

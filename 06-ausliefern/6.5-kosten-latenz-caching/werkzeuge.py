@@ -1,4 +1,4 @@
-"""Neu in 6.5 (freiwillig, Teil 7): fertige Caches aus LangChain. Braucht das Extra
+"""Neu in 6.5 (freiwillig, Teil 8): fertige Caches aus LangChain. Braucht das Extra
 frameworks (uv sync --extra frameworks). Jeder Lauf beginnt mit leeren Caches.
 
 uv run python werkzeuge.py llm          set_llm_cache mit InMemoryCache und SQLiteCache

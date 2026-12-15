@@ -336,7 +336,7 @@ def testset_messen(args):
 
 
 def rolle_messen(args):
-    """Teil 6: Jede Rolle hat ihren eigenen Stand. Ihre Einträge treffen sich nie."""
+    """Teil 7: Jede Rolle hat ihren eigenen Stand. Ihre Einträge treffen sich nie."""
     from assistent import ROLLEN, Assistent, cache_zeile
     from hybrid import Suche
     from spur import Spur
