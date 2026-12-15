@@ -128,6 +128,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 6.2 Inkrementelles Indexieren | `06-ausliefern/6.2-inkrementell-indexieren` | Fingerabdruck als ID, Abgleich mit Qdrant über Sets, Gedächtnis für die Prüfung: nur Neues wird eingebettet und geprüft |
 | 6.3 Tracing und Eval als Qualitätsschranke | `06-ausliefern/6.3-tracing-eval` | Trace mit Spans für jede Anfrage, Trace-ID im Header, Testset als Schranke: Vergleich mit einer Referenz, Exit-Code 1 bei Rot |
 | 6.4 Tracing mit Langfuse (optional) | `06-ausliefern/6.4-langfuse` | Langfuse selbst betreiben mit Docker Compose, dieselben Spans zusätzlich an Langfuse, Traces im Browser als Baum und Zeitleiste |
+| 6.5 Kosten, Latenz, Caching | `06-ausliefern/6.5-kosten-latenz-caching` | Wo die Zeit im Modell steckt, Prefix-Caching im Modellserver, ein Cache für gleiche Prompts, ein Antwort-Cache für ähnliche Fragen mit Prüfschritt und eigenem Stand je Rolle, kleinere Modelle durch die Schranke; fertige Caches aus LangChain (freiwillig) |
 | 7.1 Tool Calling von Grund auf | `07-agent/7.1-tool-calling` | Drei Werkzeuge mit Schema aus Pydantic, die Schleife von Hand: Das Modell wünscht sich Werkzeuge, unser Code führt sie aus, Handeln nur nach Rückfrage |
 | 7.2 Such-Agent mit LangChain | `07-agent/7.2-langchain-agent` | Derselbe Agent mit `create_agent`: Werkzeuge mit `@tool`, die Person im Kontext statt im Schema, Rundenlimit und Rückfrage als Middleware, Fortsetzen nach der Rückfrage |
 | 7.3 Der Assistent als MCP-Server | `07-agent/7.3-mcp-server` | Dieselben drei Werkzeuge als MCP-Server über stdio: Der Server fragt selbst nach (Elicitation), der Agent aus 7.2 holt sich die Werkzeuge vom Server, ein zweites Programm nutzt denselben Server, eine Dateisperre gegen doppelte Anträge |
@@ -225,6 +226,13 @@ Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eige
 Lektion 6.4 ist freiwillig: Langfuse braucht etwa 4 GB Arbeitsspeicher. Wer mitmachen will, holt das Paket
 mit `uv sync --extra langfuse` und startet im Ordner `06-ausliefern/6.4-langfuse` erst `uv run python einrichten.py`,
 dann `docker compose up -d`. Alles Weitere steht in `docker-compose.yml`.
+
+In Lektion 6.5 brauchen `zeit.py` und `modelle.py` Ollama: Die Zeiten kommen aus der eigenen Schnittstelle von
+Ollama, die OpenAI-kompatible liefert sie nicht. Der Antwort-Cache liegt in Qdrant in der Sammlung `antwort_cache`;
+`uv run python cache_messen.py leeren` leert sie. Die Messungen in `cache_messen.py` schreiben in eine eigene
+Sammlung, `antwort_cache_messung`; die API liest sie nie. Für `modelle.py` holst du die zwei kleineren Modelle mit
+`ollama pull qwen3:4b-instruct-2507-q4_K_M` und `ollama pull qwen3:1.7b` (zusammen rund 4 GB, `ollama rm` entfernt
+sie wieder). `werkzeuge.py` (freiwillig) braucht die Gruppe `frameworks` wie Lektion 9.1.
 
 In Lektion 7.3 nutzt ein zweites Programm unseren MCP-Server: [ollmcp](https://github.com/jonigl/mcp-client-for-ollama),
 ein Chat im Terminal für Ollama. Es ist nicht Teil des Projekts. Starte es im Ordner `07-agent/7.3-mcp-server` mit

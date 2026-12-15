@@ -1,0 +1,69 @@
+{"frage": "Wie viele Urlaubstage habe ich im Jahr?", "gleich": "Wie viel Urlaub steht mir pro Jahr zu?", "anders": "Wie viele Kinderkrankentage habe ich im Jahr?"}
+{"frage": "Wann ist die Kernzeit?", "gleich": "Zu welchen Uhrzeiten muss ich auf jeden Fall arbeiten?", "anders": "Wann ist die Mittagspause?"}
+{"frage": "Muss ich den gelben Schein abgeben?", "gleich": "Brauche ich eine Krankschreibung vom Arzt?", "anders": "Muss ich den gelben Schein abgeben, wenn mein Kind krank ist?"}
+{"frage": "Werden Stunden, die ich zu viel arbeite, bezahlt?", "gleich": "Bekomme ich Überstunden ausgezahlt?", "anders": "Werden Stunden, die ich zu wenig arbeite, abgezogen?"}
+{"frage": "Wofür ist das Formular F-22?", "gleich": "Was mache ich mit dem Formular F-22?", "anders": "Wofür ist das Formular F-23?"}
+{"frage": "Wie lange dauert ein Ticket in der Kategorie SW-Freigabe?", "gleich": "Wie lange muss ich auf die Freigabe einer Software warten?", "anders": "Wie lange dauert ein Ticket in der Kategorie HW-Bestellung?"}
+{"frage": "Wofür brauche ich das Formular F-17?", "gleich": "Wozu dient das Formular F-17?", "anders": "Wofür brauche ich das Formular F-18?"}
+{"frage": "Ich fahre zu einer Konferenz nach München. Wie viel darf das Hotel kosten und wer zahlt das Ticket?", "gleich": "Konferenz in München: Was darf die Übernachtung kosten, und wer übernimmt die Eintrittskarte?", "anders": "Ich fahre zu einer Konferenz nach Leipzig. Wie viel darf das Hotel kosten und wer zahlt das Ticket?"}
+{"frage": "Wie lange muss ich pausieren, wenn ich mehr als sechs Stunden arbeite?", "gleich": "Wie lang ist die Pflichtpause bei über sechs Stunden Arbeit?", "anders": "Wie lange muss ich pausieren, wenn ich weniger als sechs Stunden arbeite?"}
+{"frage": "Darf ich mehr als 40 Überstunden ansammeln?", "gleich": "Ist es erlaubt, über 40 Stunden auf dem Zeitkonto zu haben?", "anders": "Darf ich mehr als 40 Minusstunden ansammeln?"}
+{"frage": "Muss ich etwas beantragen, wenn ich aus dem Ausland arbeiten will?", "gleich": "Brauche ich eine Genehmigung, um im Ausland zu arbeiten?", "anders": "Muss ich etwas beantragen, wenn ich von zu Hause arbeiten will?"}
+{"frage": "Wie viele Tage im Jahr darf ich aus einem anderen EU-Land arbeiten?", "gleich": "Wie lange darf ich jährlich aus einem EU-Staat heraus arbeiten?", "anders": "Wie viele Tage im Jahr darf ich aus einem Land außerhalb der EU arbeiten?"}
+{"frage": "Wofür brauche ich das Formular F-24?", "gleich": "Was beantrage ich mit dem Formular F-24?", "anders": "Wofür brauche ich das Formular F-25?"}
+{"frage": "Wie hoch ist der Zuschuss für Stuhl und Schreibtisch?", "gleich": "Wie viel Geld gibt es für Bürostuhl und Tisch im Homeoffice?", "anders": "Wie hoch ist der Zuschuss für das Deutschlandticket?"}
+{"frage": "Welche Öffnungszeiten haben die Büros?", "gleich": "Von wann bis wann sind die Büros offen?", "anders": "Welche Öffnungszeiten hat die Kantine?"}
+{"frage": "Was passiert, wenn ich morgens nicht rechtzeitig an meinem gebuchten Platz einchecke?", "gleich": "Was geschieht mit meiner Schreibtischbuchung, wenn ich zu spät komme?", "anders": "Was passiert, wenn ich meinen gebuchten Besprechungsraum nicht rechtzeitig freigebe?"}
+{"frage": "Wie viele Personen können in den großen Besprechungsräumen Platz finden?", "gleich": "Für wie viele Leute sind die großen Meetingräume ausgelegt?", "anders": "Wie viele Personen können in den kleinen Besprechungsräumen Platz finden?"}
+{"frage": "Was mache ich, wenn ich meine Zutrittskarte verloren habe?", "gleich": "Meine Zugangskarte ist weg. Was ist zu tun?", "anders": "Was mache ich, wenn ich meine Bahncard verloren habe?"}
+{"frage": "Darf ein Gast alleine im Haus herumlaufen?", "gleich": "Können Besucher ohne Begleitung durchs Gebäude gehen?", "anders": "Darf ein Gast im Haus fotografieren?"}
+{"frage": "Kann ich in Hamburg mit dem Auto zur Arbeit kommen und dort parken?", "gleich": "Gibt es am Hamburger Standort Parkplätze für Mitarbeitende?", "anders": "Kann ich in Leipzig mit dem Auto zur Arbeit kommen und dort parken?"}
+{"frage": "Ein Lieferant schreibt per Mail, dass er eine neue Kontonummer hat. Was tue ich?", "gleich": "Ein Zulieferer teilt per E-Mail eine geänderte Bankverbindung mit. Wie reagiere ich?", "anders": "Ein Kunde schreibt per Mail, dass er eine neue Kontonummer hat. Was tue ich?"}
+{"frage": "Wie lange dauern Lieferungen von Papierwelt Nord im Dezember?", "gleich": "Wie viel länger brauchen Lieferungen von Papierwelt Nord im Dezember?", "anders": "Wie lange dauern Lieferungen von Papierwelt Nord im Juli?"}
+{"frage": "Was mache ich, wenn ich eine Rechnung erhalte?", "gleich": "Mir wurde eine Lieferantenrechnung geschickt. Wohin damit?", "anders": "Was mache ich, wenn ich eine Mahnung erhalte?"}
+{"frage": "Wie früh muss ich eine Dienstreise ins Ausland anmelden?", "gleich": "Mit wie viel Vorlauf muss eine Auslandsreise angemeldet werden?", "anders": "Wie früh muss ich eine Dienstreise im Inland anmelden?"}
+{"frage": "Darf ich bei einer Bahnfahrt von fünf Stunden erste Klasse fahren?", "gleich": "Ist bei fünf Stunden Zugfahrt die erste Klasse erlaubt?", "anders": "Darf ich bei einer Bahnfahrt von drei Stunden erste Klasse fahren?"}
+{"frage": "Sind Flüge innerhalb Deutschlands für kürzere Bahnfahrten erlaubt?", "gleich": "Darf ich innerhalb Deutschlands fliegen, wenn der Zug nicht so lange braucht?", "anders": "Sind Flüge ins Ausland für kürzere Bahnfahrten erlaubt?"}
+{"frage": "Wie viel wird für Übernachtungen in Hamburg, München und Frankfurt erstattet?", "gleich": "Bis zu welchem Betrag zahlt Nordwind Hotels in Hamburg, München und Frankfurt?", "anders": "Wie viel wird für Übernachtungen in Köln, Stuttgart und Dresden erstattet?"}
+{"frage": "Wie viel Verpflegungsgeld bekomme ich, wenn ich neun Stunden unterwegs bin?", "gleich": "Wie hoch ist die Verpflegungspauschale bei neun Stunden Abwesenheit?", "anders": "Wie viel Verpflegungsgeld bekomme ich, wenn ich sechs Stunden unterwegs bin?"}
+{"frage": "Wie viel bekommt man erstattet, wenn man Kundinnen oder Kunden zum Essen einlädt?", "gleich": "Bis zu welchem Betrag pro Person wird ein Geschäftsessen mit Kunden erstattet?", "anders": "Wie viel bekommt man erstattet, wenn man Kolleginnen oder Kollegen zum Essen einlädt?"}
+{"frage": "Wie lange habe ich Zeit, um meine Belege einzureichen?", "gleich": "Bis wann muss ich Quittungen abgeben?", "anders": "Wie lange habe ich Zeit, um meine Arbeitszeit einzutragen?"}
+{"frage": "Wie lang muss ein Passwort sein?", "gleich": "Wie viele Zeichen braucht ein Passwort mindestens?", "anders": "Wie lange ist ein Passwort gültig?"}
+{"frage": "Was passiert, wenn ich den zweiten Faktor verliere?", "gleich": "Mein Authenticator ist weg. Wie komme ich wieder rein?", "anders": "Was passiert, wenn ich das Passwort vergesse?"}
+{"frage": "Was mache ich, wenn das VPN nicht funktioniert?", "gleich": "Das VPN geht nicht. An wen wende ich mich?", "anders": "Was mache ich, wenn der Drucker nicht funktioniert?"}
+{"frage": "Was bestelle ich in der Ticketkategorie HW-Bestellung?", "gleich": "Wofür ist die Ticketkategorie HW-Bestellung da?", "anders": "Was bestelle ich in der Ticketkategorie SW-Freigabe?"}
+{"frage": "Unter welcher Nummer erreiche ich die IT im Notfall?", "gleich": "Wie lautet die Notfallnummer der IT?", "anders": "Unter welcher Nummer erreiche ich den Empfang?"}
+{"frage": "Ich habe in einer verdächtigen Mail auf einen Link geklickt. Was jetzt?", "gleich": "Habe aus Versehen einen Link in einer Phishing-Mail angeklickt, was tun?", "anders": "Ich habe eine verdächtige Mail bekommen, aber nichts angeklickt. Was jetzt?"}
+{"frage": "Ich fange am 1. Juli an. Wie viele Urlaubstage habe ich im ersten Jahr?", "gleich": "Mein Start ist der erste Juli. Wie viel Urlaub bekomme ich in diesem Jahr?", "anders": "Ich fange am 1. Oktober an. Wie viele Urlaubstage habe ich im ersten Jahr?"}
+{"frage": "Bis wann kann Resturlaub genommen werden?", "gleich": "Wie lange bleibt nicht genommener Urlaub erhalten?", "anders": "Bis wann kann Bildungsurlaub genommen werden?"}
+{"frage": "Wie viele Tage Urlaub gibt es bei der Geburt eines eigenen Kindes?", "gleich": "Wie viel Sonderurlaub bekomme ich, wenn mein Kind geboren wird?", "anders": "Wie viele Tage Urlaub gibt es bei der Einschulung eines eigenen Kindes?"}
+{"frage": "Wie viele Tage Bildungsurlaub gibt es pro Jahr?", "gleich": "Wie viel Bildungsurlaub steht mir jährlich zu?", "anders": "Wie viele Tage Sonderurlaub gibt es pro Jahr?"}
+{"frage": "Wofür ist das Formular F-31?", "gleich": "Was beantrage ich mit dem Formular F-31?", "anders": "Wofür ist das Formular F-30?"}
+{"frage": "Kann ich während der Elternzeit in Teilzeit arbeiten?", "gleich": "Ist Teilzeitarbeit in der Elternzeit möglich?", "anders": "Kann ich während des Bildungsurlaubs in Teilzeit arbeiten?"}
+{"frage": "Wie hoch ist das Weiterbildungsbudget pro Jahr und wofür kann es genutzt werden?", "gleich": "Wie viel Geld habe ich jährlich für Weiterbildung, und was kann ich damit bezahlen?", "anders": "Wie hoch ist das Reisebudget pro Jahr und wofür kann es genutzt werden?"}
+{"frage": "Kann ich übrig gebliebenes Weiterbildungsgeld ins nächste Jahr mitnehmen?", "gleich": "Verfällt nicht ausgegebenes Weiterbildungsbudget am Jahresende?", "anders": "Kann ich übrig gebliebene Urlaubstage ins nächste Jahr mitnehmen?"}
+{"frage": "Wer zahlt das Konferenzticket?", "gleich": "Wer übernimmt den Eintritt für eine Konferenz?", "anders": "Wer zahlt das Bahnticket zur Arbeit?"}
+{"frage": "Wann findet das Mitarbeitergespräch statt?", "gleich": "In welchem Monat ist das jährliche Mitarbeitergespräch?", "anders": "Wann findet die Gehaltsverhandlung statt?"}
+{"frage": "Wie lange läuft das Mentoring für neue Mitarbeiter?", "gleich": "Wie viele Monate dauert das Mentoring für Neue?", "anders": "Wie lange läuft die Probezeit für neue Mitarbeiter?"}
+{"frage": "Ich habe meinen Laptop und meine Zutrittskarte verloren. Wem melde ich das?", "gleich": "Laptop und Türkarte sind weg. Bei wem muss ich das melden?", "anders": "Ich habe meinen Laptop und meine Zutrittskarte noch nicht bekommen. Wen frage ich?"}
+{"frage": "Wie viele Tage frei bekomme ich für meine Hochzeit und für einen Kurs an der Volkshochschule?", "gleich": "Wie viel Sonderurlaub gibt es zur eigenen Hochzeit, und wie viel Bildungsurlaub für einen VHS-Kurs?", "anders": "Wie viele Tage frei bekomme ich für die Hochzeit meiner Schwester und für einen Tanzkurs?"}
+{"frage": "Wie beantrage ich Urlaub?", "gleich": "Wo stelle ich einen Urlaubsantrag?", "anders": "Wie beantrage ich Elternzeit?"}
+{"frage": "Meine Tochter hat Fieber und kann nicht in die Kita. Was muss ich tun?", "gleich": "Mein Kind ist krank und muss zu Hause bleiben. Wie melde ich mich ab?", "anders": "Meine Mutter hat Fieber und braucht Pflege. Was muss ich tun?"}
+{"frage": "Ich hab meinen Ausweis für die Tür verloren, was nun?", "gleich": "Türkarte verloren, wohin muss ich?", "anders": "Ich hab meinen Personalausweis verloren, was nun?"}
+{"frage": "Wie früh muss ich sagen, dass ich zwei Wochen weg will?", "gleich": "Mit wie viel Vorlauf muss ich zwei Wochen Urlaub anmelden?", "anders": "Wie früh muss ich sagen, dass ich vier Wochen weg will?"}
+{"frage": "Was mache ich mit der Quittung vom Taxi?", "gleich": "Wo reiche ich den Taxibeleg ein?", "anders": "Was mache ich mit der Quittung vom Arzt?"}
+{"frage": "Kann ich ein paar Wochen von Spanien aus arbeiten?", "gleich": "Ist es möglich, einige Wochen aus Spanien zu arbeiten?", "anders": "Kann ich ein paar Wochen von Kanada aus arbeiten?"}
+{"frage": "Was kostet es, wenn die Karte weg ist?", "gleich": "Wie teuer ist eine neue Zutrittskarte?", "anders": "Was kostet es, wenn das Diensthandy weg ist?"}
+{"frage": "F-31?", "gleich": "Formular F-31, was ist das?", "anders": "F-13?"}
+{"frage": "Wer bezahlt meinen Bürostuhl zuhause?", "gleich": "Gibt es Geld für einen Stuhl im Homeoffice?", "anders": "Wer bezahlt meinen Bürostuhl im Büro?"}
+{"frage": "Darf ich WhatsApp auf den Firmenlaptop packen?", "gleich": "Kann ich mir WhatsApp auf dem Dienstrechner installieren?", "anders": "Darf ich WhatsApp auf das private Handy packen?"}
+{"frage": "Kann mein Freund mich mal im Büro besuchen?", "gleich": "Darf ich privaten Besuch mit ins Büro nehmen?", "anders": "Kann mein Hund mich mal im Büro besuchen?"}
+{"frage": "Wie teuer darf das Abendessen mit dem Kunden sein?", "gleich": "Was darf ein Geschäftsessen mit einer Kundin kosten?", "anders": "Wie teuer darf das Abendessen auf der Dienstreise sein?"}
+{"frage": "Mein Handy ist im Zug liegen geblieben", "gleich": "Diensthandy in der Bahn vergessen", "anders": "Mein Koffer ist im Zug liegen geblieben"}
+{"frage": "Komische Mail mit Link bekommen", "gleich": "Seltsame E-Mail mit einem Link im Postfach", "anders": "Komische Mail mit Rechnung bekommen"}
+{"frage": "Wann muss ich spätestens im Büro sein?", "gleich": "Bis wann muss ich morgens anfangen?", "anders": "Wann muss ich spätestens aus dem Büro raus?"}
+{"frage": "Ich ziehe um, krieg ich frei?", "gleich": "Gibt es für einen Umzug einen freien Tag?", "anders": "Mein Kollege zieht um, krieg ich frei?"}
+{"frage": "Wo stelle ich mein Rad ab?", "gleich": "Wo kann ich mein Fahrrad parken?", "anders": "Wo stelle ich mein Auto ab?"}
+{"frage": "Kann ich mir ein Fachbuch über Python bezahlen lassen?", "gleich": "Übernimmt Nordwind die Kosten für ein Python-Fachbuch?", "anders": "Kann ich mir eine Zeitschrift über Python bezahlen lassen?"}
+{"frage": "Ich hab schon 50 Überstunden, ist das okay?", "gleich": "Mein Zeitkonto steht bei 50 Stunden plus, geht das?", "anders": "Ich hab schon 30 Überstunden, ist das okay?"}
+{"frage": "Kann ich mein privates Mailpasswort auch hier nehmen?", "gleich": "Darf ich dasselbe Passwort wie für meine private Mail verwenden?", "anders": "Kann ich mein Firmenpasswort im Passwortmanager speichern?"}

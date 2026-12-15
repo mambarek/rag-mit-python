@@ -27,6 +27,12 @@ experimente.jsonl
 /06-ausliefern/6.4-langfuse/spuren.jsonl
 /06-ausliefern/6.4-langfuse/referenz.json
 /06-ausliefern/6.4-langfuse/langfuse.env
+/06-ausliefern/6.5-kosten-latenz-caching/quarantaene.json
+/06-ausliefern/6.5-kosten-latenz-caching/gedaechtnis.json
+/06-ausliefern/6.5-kosten-latenz-caching/spuren.jsonl
+/06-ausliefern/6.5-kosten-latenz-caching/referenz.json
+/06-ausliefern/6.5-kosten-latenz-caching/modelle.jsonl
+/06-ausliefern/6.5-kosten-latenz-caching/werkzeuge_cache/
 /07-agent/7.1-tool-calling/antraege.jsonl
 /07-agent/7.1-tool-calling/quarantaene.json
 /07-agent/7.1-tool-calling/gedaechtnis.json
