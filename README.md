@@ -119,6 +119,8 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 4.8 Hybrid-Suche in Qdrant | `04-retrieval-verbessern/4.8-hybrid-qdrant` | BM25 rechnet der Server (Sparse-Vektor und Volltext-Index), Fusion in der Datenbank gegen unsere aus 4.3, die Konstante k, zusammengesetzte Wörter zerlegen (`zerlegen.py`, freiwillig mit OpenSearch in `mit_opensearch.py`), gelernte Gewichte mit bge-m3 sparse (`m3_sparse.py`) |
 | 4.9 Chunking-Strategien im Vergleich | `04-retrieval-verbessern/4.9-chunking` | acht Arbeitsgesetze als zweiter, größerer Bestand mit 64 Fragen; feste Länge mit Überlappung, rekursiv, semantisch und nach Struktur, alle in Tokens von bge-m3; Größen nur beim gleichen Budget vergleichen; zählen, wie viele Belegsätze zerschnitten werden; neun Vergleiche einzeln und streng, Schritt für Schritt; freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
 | 4.10 Mehr Kontext je Stück | `04-retrieval-verbessern/4.10-mehr-kontext` | klein suchen, groß liefern (Parent-Child, in Qdrant mit Gruppen und Lookup), Satzfenster, Kontextsätze vom Sprachmodell (Contextual Retrieval); alle beim gleichen Budget mit derselben Lieferregel, dazu zählen, ob der Satz vor und nach dem Beleg mitkommt; freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
+| 4.11 Fragen umbauen | `04-retrieval-verbessern/4.11-fragen-umbauen` | das Sprachmodell baut die Frage vor der Suche um: neu formulieren, mehrere Fassungen (Multi-Query, RAG-Fusion), erst eine vorläufige Antwort (HyDE), allgemeiner fragen (Step-back); dicht und mit BM25 gemessen, dazu die Kosten; freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
+| 4.12 Nach der Suche | `04-retrieval-verbessern/4.12-nach-der-suche` | was mit den Treffern vor dem Prompt passiert: Reihenfolge der Stücke (Lost in the Middle, Ränder-Sortierung), Ablenker, weniger Kontext (kleineres Budget, Satzfilter, Auswahl durch das Modell); 19 Bedingungen, von qwen3:8b beantwortet und von einem Richter beurteilt, mit Tokens und Sekunden; freiwillig mit LangChain und LlamaIndex (`werkzeuge.py`) |
 | 5.1 Quellenpflicht und „Das weiß ich nicht“ | `05-verlaessliche-antworten/5.1-quellenpflicht` | erst Belege, dann Entscheidung, Belege im Code wörtlich prüfen, erfinden und verweigern zählen |
 | 5.2 Rechtefilter vor der Suche, mit Leak-Test | `05-verlaessliche-antworten/5.2-rechtefilter` | Zugriff je Datei, Qdrant und BM25 nur mit erlaubten Stücken, Leak-Test über die ganze Liste mit Gegenprobe |
 | 5.3 Prompt Injection aus Dokumenten | `05-verlaessliche-antworten/5.3-prompt-injection` | Stücke vor der Suche mit dem Modell prüfen, Verdächtiges in Quarantäne, Injection-Test und Varianten, die durchkommen |
@@ -203,6 +205,19 @@ mit dem eigenen Modell neu erzeugt (`uv run python kontextsaetze.py erzeugen`, m
 eine eigene Datei je Modell, etwa `kontexte_qwen3-8b.jsonl`; nach einem Abbruch geht es mit den fehlenden weiter.
 Gemessen wird immer mit `kontexte.jsonl`: Kopiere deine Datei darüber, um mit ihr zu messen;
 `git checkout kontexte.jsonl` im Ordner der Lektion holt die mitgelieferte zurück.
+
+Lektion 4.11 legt in Qdrant die Sammlung `umbau_messung` an. Die Umbauten der Fragen liegen fertig in
+`umbauten.jsonl`, automatisch erzeugt mit qwen3:8b und nicht von Hand geprüft. `uv run python umbauen.py erzeugen`
+schreibt mit deinem Modell (`LLM_*`) eine eigene Datei, etwa `umbauten_qwen3-8b.jsonl`; gemessen wird sie mit
+`UMBAUTEN=umbauten_qwen3-8b.jsonl uv run python vergleich.py hyde`.
+
+Lektion 4.12 legt in Qdrant die Sammlung `nach_suche` an. Die Antworten liegen fertig in `antworten.jsonl`
+(automatisch erzeugt mit qwen3:8b, nicht von Hand geprüft), die Urteile in `urteile.jsonl` (Richter: ein größeres
+lokales Modell). `uv run python nach_suche.py erzeugen` schreibt mit deinem Modell eine eigene Datei, etwa
+`antworten_qwen3-8b.jsonl`; nach einem Abbruch geht es mit den fehlenden weiter. `uv run python richter.py urteilen`
+beurteilt die Antworten mit dem Modell aus `RICHTER_MODEL` (siehe `.env.example`) und schreibt
+`urteile_<richter>.jsonl`; vorher prüft es, ob der Richter die längste Nachricht ganz liest. Gemessen wird mit
+`ANTWORTEN=…` und `URTEILE=…` vor `uv run python vergleich.py`; nur `vergleich.py kosten` geht ohne Urteile.
 
 Ab Lektion 6.1 läuft der Assistent als Web-API. Sie braucht in `.env` zwei eigene Schlüssel, `API_KEY_ALLE` und
 `API_KEY_PERSONAL`; wie du sie erzeugst, steht in `.env.example`.

@@ -79,3 +79,5 @@ experimente.jsonl
 chroma_daten/
 /04-retrieval-verbessern/4.9-chunking/gesetze_neu/
 /04-retrieval-verbessern/4.10-mehr-kontext/kontexte_*.jsonl
+/04-retrieval-verbessern/4.12-nach-der-suche/antworten_*.jsonl
+/04-retrieval-verbessern/4.12-nach-der-suche/urteile_*.jsonl
