@@ -106,7 +106,7 @@ def stream(assistent, frage, quellen):
 
 
 def ganz(text):
-    """Neu in 6.5: Kam der Strom bis zum Ende? Nur dann kommt die Antwort in den Cache."""
+    """Neu in 6.5: Kam der Stream bis zum Ende? Nur dann kommt die Antwort in den Cache."""
     try:
         Antwort.model_validate_json(text)
     except ValidationError:

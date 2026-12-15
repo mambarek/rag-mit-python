@@ -1,9 +1,10 @@
 # Übung 6.5
 
 Im Video ist das 4b-Modell durch die Schranke gefallen. Ein Grund war die Form: Als Beleg stand oft nur die
-Quellennummer, etwa `['[1]']`, statt des Satzes aus der Quelle. Die Prüfung aus 5.1 findet `[1]` in keiner Quelle,
-also zeigt der Assistent „Das steht nicht im Handbuch.“, auch wenn die Antwort stimmt. Lässt sich das mit einem Satz
-in den Regeln beheben?
+Quellennummer, etwa `['[1]']`, statt des Satzes aus der Quelle. Die Prüfung aus 5.1 nimmt Quellennummern wie `[1]`
+heraus, bevor sie vergleicht. Vom Beleg bleibt nichts übrig, und ein leerer Beleg zählt nicht. Also zeigt der
+Assistent „Das steht nicht im Handbuch.“, auch wenn die Antwort stimmt. Lässt sich das mit einem Satz in den Regeln
+beheben?
 
 Vorbereitung:
 1. Deine `.env` aus 6.1 (Vorlage in `.env.example`). Ollama muss laufen, denn `modelle.py` misst über die eigene

@@ -325,7 +325,7 @@ def testset_messen(args):
     bestand = sum(e["antwort"] for e in jetzt.values())
     print(f"{len(faelle)} Fragen mit wachsendem Cache: {len(treffer)} Treffer, "
           f"{bestand} bestanden (Referenz {vorher}), {len(verloren)} schlechter")
-    for treffer_daten in treffer[:2]:  # höchstens 8 Zeilen im Terminal
+    for treffer_daten in treffer[:2]:  # zwei Beispiele, die Ausgabe bleibt bei 8 Zeilen
         print(*treffer_zeilen(*treffer_daten), sep="\n")
     aehnlich = [f for f in faelle if f["art"] == "ähnlich"]
     nachschlaege = [(f, assistent.cache.suche(f["frage"])) for f in aehnlich]
