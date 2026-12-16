@@ -27,7 +27,7 @@ OFFEN = [  # Orte, die das Skript nicht erreicht: nennen statt verschweigen
     "Snapshots von Qdrant",
     "Backups von Qdrant und von spuren.jsonl",
     "Modellserver: der Prompt im Speicher, neuere Versionen auch auf der Platte",
-    "Log des Servers: Adresse und Uhrzeit, mit der Zeit im Trace verknüpfbar",
+    "Log des Servers: Adresse und Pfad, mit Zeitstempel des Betriebs dem Trace zuzuordnen",
     "Langfuse, falls genutzt (6.4)",
     "Spuren anderer Lektionen, etwa 6.3 und 6.4",
     "Caches anderer Werkzeuge, etwa werkzeuge_cache/ aus 6.5",

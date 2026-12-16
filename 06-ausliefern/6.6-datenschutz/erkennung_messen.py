@@ -81,7 +81,7 @@ def aus_presidio(ergebnisse):
 
 def presidio_bauen():
     """Presidio mit dem deutschen spaCy-Modell, seinen deutschen Erkennern und einem eigenen
-    für die Personalnummer. Erst hier importiert: Das Extra datenschutz ist freiwillig."""
+    für die Personalnummer. Erst hier importiert: Presidio steht nur in presidio.txt."""
     import presidio_analyzer.predefined_recognizers as erkenner
     from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
     from presidio_analyzer.nlp_engine import NlpEngineProvider
