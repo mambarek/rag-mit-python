@@ -33,6 +33,13 @@ experimente.jsonl
 /06-ausliefern/6.5-kosten-latenz-caching/referenz.json
 /06-ausliefern/6.5-kosten-latenz-caching/modelle.jsonl
 /06-ausliefern/6.5-kosten-latenz-caching/werkzeuge_cache/
+/06-ausliefern/6.5-kosten-latenz-caching/spuren.jsonl.neu
+/06-ausliefern/6.6-datenschutz/quarantaene.json
+/06-ausliefern/6.6-datenschutz/gedaechtnis.json
+/06-ausliefern/6.6-datenschutz/spuren.jsonl
+/06-ausliefern/6.6-datenschutz/spuren.jsonl.neu
+/06-ausliefern/6.6-datenschutz/referenz.json
+/06-ausliefern/6.6-datenschutz/loeschprotokoll.jsonl
 /07-agent/7.1-tool-calling/antraege.jsonl
 /07-agent/7.1-tool-calling/quarantaene.json
 /07-agent/7.1-tool-calling/gedaechtnis.json

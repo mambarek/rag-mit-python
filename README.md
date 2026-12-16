@@ -129,6 +129,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 6.3 Tracing und Eval als Qualitätsschranke | `06-ausliefern/6.3-tracing-eval` | Trace mit Spans für jede Anfrage, Trace-ID im Header, Testset als Schranke: Vergleich mit einer Referenz, Exit-Code 1 bei Rot |
 | 6.4 Tracing mit Langfuse (optional) | `06-ausliefern/6.4-langfuse` | Langfuse selbst betreiben mit Docker Compose, dieselben Spans zusätzlich an Langfuse, Traces im Browser als Baum und Zeitleiste |
 | 6.5 Kosten, Latenz, Caching | `06-ausliefern/6.5-kosten-latenz-caching` | Wo die Zeit im Modell steckt, Prefix-Caching im Modellserver, ein Cache für gleiche Prompts, ein Antwort-Cache für ähnliche Fragen mit Prüfschritt und eigenem Stand je Rolle, kleinere Modelle durch die Schranke; fertige Caches aus LangChain (freiwillig) |
+| 6.6 Datenschutz | `06-ausliefern/6.6-datenschutz` | Was der Assistent über Menschen speichert: Vektoren und Antwortzeit verraten mehr als der Text, eine Löschanfrage an allen Orten, die das Skript kennt, die übrigen genannt, Personendaten erkennen mit Regeln, Sprachmodell und Presidio (freiwillig), gemessen an einem Prüfset; Traces maskiert und mit Frist, in den Cache nur Fragen und Antworten ohne Personendaten und heikle Themen, ein Hinweis für die Nutzer |
 | 7.1 Tool Calling von Grund auf | `07-agent/7.1-tool-calling` | Drei Werkzeuge mit Schema aus Pydantic, die Schleife von Hand: Das Modell wünscht sich Werkzeuge, unser Code führt sie aus, Handeln nur nach Rückfrage |
 | 7.2 Such-Agent mit LangChain | `07-agent/7.2-langchain-agent` | Derselbe Agent mit `create_agent`: Werkzeuge mit `@tool`, die Person im Kontext statt im Schema, Rundenlimit und Rückfrage als Middleware, Fortsetzen nach der Rückfrage |
 | 7.3 Der Assistent als MCP-Server | `07-agent/7.3-mcp-server` | Dieselben drei Werkzeuge als MCP-Server über stdio: Der Server fragt selbst nach (Elicitation), der Agent aus 7.2 holt sich die Werkzeuge vom Server, ein zweites Programm nutzt denselben Server, eine Dateisperre gegen doppelte Anträge |
@@ -233,6 +234,15 @@ Ollama, die OpenAI-kompatible liefert sie nicht. Der Antwort-Cache liegt in Qdra
 Sammlung, `antwort_cache_messung`; die API liest sie nie. Für `modelle.py` holst du die zwei kleineren Modelle mit
 `ollama pull qwen3:4b-instruct-2507-q4_K_M` und `ollama pull qwen3:1.7b` (zusammen rund 4 GB, `ollama rm` entfernt
 sie wieder). `werkzeuge.py` (freiwillig) braucht die Gruppe `frameworks` wie Lektion 9.1.
+
+In Lektion 6.6 brauchen `zeitangriff.py` die laufende API (Port 8080) und `vektor_leck.py` die Sammlung
+`antwort_cache`; `zeitangriff.py` löscht vorher alle Punkte darin, die Sammlung bleibt. `loeschen.py` fragt die
+Suchbegriffe ab, statt sie als Argument zu nehmen, und löscht nur bei gestoppter API. Teil 7 ist freiwillig:
+Presidio verlangt numpy unter 2.5 und läuft deshalb in einer eigenen Umgebung, im Ordner der Lektion mit
+`uv run --no-project --with-requirements presidio.txt python erkennung_messen.py presidio` (beim ersten Mal rund
+50 Pakete, darunter das deutsche Sprachmodell von spaCy mit 42 MB). Die beiden Testsätze mit Personendaten hat ein
+Sprachmodell erzeugt; alle Angaben sind erfunden: Mails unter `example.com`, Telefonnummern aus dem Bereich für
+Filme und Medien, IBANs mit einer Bankleitzahl, die mit 0 beginnt und deshalb keiner Bank gehört.
 
 In Lektion 7.3 nutzt ein zweites Programm unseren MCP-Server: [ollmcp](https://github.com/jonigl/mcp-client-for-ollama),
 ein Chat im Terminal für Ollama. Es ist nicht Teil des Projekts. Starte es im Ordner `07-agent/7.3-mcp-server` mit

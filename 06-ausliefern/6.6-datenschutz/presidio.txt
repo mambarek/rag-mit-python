@@ -1,0 +1,7 @@
+# Lektion 6.6, Teil 7 (freiwillig): eigene Umgebung für Presidio, weil Presidio numpy unter
+# 2.5 verlangt und das Kurs-Projekt 2.5.5 nutzt. Aufruf im Ordner der Lektion:
+#   uv run --no-project --with-requirements presidio.txt python erkennung_messen.py presidio
+presidio-analyzer==2.2.366
+spacy==3.8.21
+pydantic==2.14.4
+de-core-news-md @ https://github.com/explosion/spacy-models/releases/download/de_core_news_md-3.8.0/de_core_news_md-3.8.0-py3-none-any.whl
