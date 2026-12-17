@@ -40,6 +40,12 @@ experimente.jsonl
 /06-ausliefern/6.6-datenschutz/spuren.jsonl.neu
 /06-ausliefern/6.6-datenschutz/referenz.json
 /06-ausliefern/6.6-datenschutz/loeschprotokoll.jsonl
+/06-ausliefern/6.7-fehlersuche/quarantaene.json
+/06-ausliefern/6.7-fehlersuche/gedaechtnis.json
+/06-ausliefern/6.7-fehlersuche/spuren.jsonl
+/06-ausliefern/6.7-fehlersuche/spuren.jsonl.neu
+/06-ausliefern/6.7-fehlersuche/referenz.json
+/06-ausliefern/6.7-fehlersuche/lauf*.json
 /07-agent/7.1-tool-calling/antraege.jsonl
 /07-agent/7.1-tool-calling/quarantaene.json
 /07-agent/7.1-tool-calling/gedaechtnis.json

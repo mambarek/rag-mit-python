@@ -130,6 +130,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 6.4 Tracing mit Langfuse (optional) | `06-ausliefern/6.4-langfuse` | Langfuse selbst betreiben mit Docker Compose, dieselben Spans zusätzlich an Langfuse, Traces im Browser als Baum und Zeitleiste |
 | 6.5 Kosten, Latenz, Caching | `06-ausliefern/6.5-kosten-latenz-caching` | Wo die Zeit im Modell steckt, Prefix-Caching im Modellserver, ein Cache für gleiche Prompts, ein Antwort-Cache für ähnliche Fragen mit Prüfschritt und eigenem Stand je Rolle, kleinere Modelle durch die Schranke; fertige Caches aus LangChain (freiwillig) |
 | 6.6 Datenschutz | `06-ausliefern/6.6-datenschutz` | Was der Assistent über Menschen speichert: Vektoren und Antwortzeit verraten mehr als der Text, eine Löschanfrage an allen Orten, die das Skript kennt, die übrigen genannt, Personendaten erkennen mit Regeln, Sprachmodell und Presidio (freiwillig), gemessen an einem Prüfset; Traces maskiert und mit Frist, in den Cache nur Fragen und Antworten ohne Personendaten und heikle Themen, ein Hinweis für die Nutzer |
+| 6.7 Fehlersuche mit System | `06-ausliefern/6.7-fehlersuche` | Erst die Messung, dann der Ablauf der Reihe nach, der erste Fehler zählt: der Trace speichert Kandidaten, Ränge und Tokens, `fehlersuche.py` prüft einen Fall Schicht für Schicht und zählt alle Fehler eines Laufs, Testkorrekturen mit Begründung, eine Änderung je Frage gemessen (besser, schlechter, gleich) |
 | 7.1 Tool Calling von Grund auf | `07-agent/7.1-tool-calling` | Drei Werkzeuge mit Schema aus Pydantic, die Schleife von Hand: Das Modell wünscht sich Werkzeuge, unser Code führt sie aus, Handeln nur nach Rückfrage |
 | 7.2 Such-Agent mit LangChain | `07-agent/7.2-langchain-agent` | Derselbe Agent mit `create_agent`: Werkzeuge mit `@tool`, die Person im Kontext statt im Schema, Rundenlimit und Rückfrage als Middleware, Fortsetzen nach der Rückfrage |
 | 7.3 Der Assistent als MCP-Server | `07-agent/7.3-mcp-server` | Dieselben drei Werkzeuge als MCP-Server über stdio: Der Server fragt selbst nach (Elicitation), der Agent aus 7.2 holt sich die Werkzeuge vom Server, ein zweites Programm nutzt denselben Server, eine Dateisperre gegen doppelte Anträge |
@@ -243,6 +244,14 @@ Presidio verlangt numpy unter 2.5 und läuft deshalb in einer eigenen Umgebung, 
 50 Pakete, darunter das deutsche Sprachmodell von spaCy mit 42 MB). Die beiden Testsätze mit Personendaten hat ein
 Sprachmodell erzeugt; alle Angaben sind erfunden: Mails unter `example.com`, Telefonnummern aus dem Bereich für
 Filme und Medien, IBANs mit einer Bankleitzahl, die mit 0 beginnt und deshalb keiner Bank gehört.
+
+In Lektion 6.7 startet der Ordner mit dem Testset aus 6.6, damit du in Teil 5 dieselben Zahlen siehst wie im Video.
+Die korrigierte Fassung liegt in `korrektur/testset.jsonl`; Teil 5 kopiert sie über `testset.jsonl` und legt mit
+`uv run python schranke.py --referenz --lauf lauf_vorher.json` die neue Referenz an. Läufe (`lauf*.json`) und die
+Referenz bleiben lokal. Teil 3 ändert kurz `handbuch/arbeit.md` (aus `06-ausliefern/6.3-tracing-eval/aenderung/`);
+danach stellst du die Datei im Ordner der Lektion mit `git checkout -- ../../handbuch/arbeit.md` wieder her, ohne
+neu zu indexieren. Teil 6 ändert eine Zeile in `REGELN` (`assistent.py`); im Repository bleibt die alte Zeile, und
+die Übung geht vom Stand ohne diese Änderung aus (`git checkout -- assistent.py`).
 
 In Lektion 7.3 nutzt ein zweites Programm unseren MCP-Server: [ollmcp](https://github.com/jonigl/mcp-client-for-ollama),
 ein Chat im Terminal für Ollama. Es ist nicht Teil des Projekts. Starte es im Ordner `07-agent/7.3-mcp-server` mit
