@@ -19,8 +19,9 @@ bestanden                               67  1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13,
 Hinweise zur Messung bei 9 Fällen, einzeln: fehlersuche.py <Nummer>
 ```
 
-Im Video gelesen wurden 4, 56 und 69, dazu in Teil 6 die Fragen, die kippen, und 67 und 74. Wir nehmen 59, 51 und 76:
-drei verschiedene Arten von Fehlern.
+Im Video gelesen wurden 4, 7, 49, 56, 69 und 85, dazu in Teil 6 die Fragen, die kippen, und 67 und 74. Wir nehmen
+59, 51 und 76: drei verschiedene Arten von Fehlern. Im Video stehen sie nur in den Tabellen, mit Schicht und Art;
+hier liest du, ob das Urteil des Werkzeugs stimmt.
 
 ## Aufgaben 2 und 3: Drei Fälle
 
