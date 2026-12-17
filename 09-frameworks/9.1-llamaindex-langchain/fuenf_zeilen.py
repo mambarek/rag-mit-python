@@ -1,4 +1,4 @@
-"""Neu in 9.1: RAG in fünf Zeilen, wie im Kursbuch, mit LlamaIndex und seinen
+"""Neu in 9.1: RAG in fünf Zeilen, wie im Einstieg der Doku, mit LlamaIndex und seinen
 Standardwerten. Umgestellt ist nur, was ohne Cloud nötig ist: unser Modell und bge-m3."""
 import argparse
 import os
@@ -30,7 +30,7 @@ def umstellen(http_client=None):
 
 
 def baue(ordner=HANDBUCH):
-    """Die Zeilen aus dem Buch. Zurück kommen der Index, um hineinzuschauen, und die
+    """Die Zeilen aus der Doku. Zurück kommen der Index, um hineinzuschauen, und die
     Query Engine."""
     dokumente = SimpleDirectoryReader(ordner).load_data()
     index = VectorStoreIndex.from_documents(dokumente)
