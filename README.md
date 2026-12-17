@@ -143,6 +143,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 8.5 Memory und CAG (optional) | `08-weitere-arten/8.5-memory-cag` | Cache-Augmented Generation: das ganze Handbuch im Prompt, der Server rechnet den gleichen Anfang nur einmal; ein Gedächtnis über Gespräche als Profil mit festen Feldern, Beleg und Löschen per Befehl; der Store von LangGraph als Praxiswerkzeug |
 | 9.1 Dieselbe Pipeline mit LlamaIndex und LangChain | `09-frameworks/9.1-llamaindex-langchain` | RAG in fünf Zeilen mit den Standardwerten eines Frameworks; unsere Pipeline aus den Bausteinen von LlamaIndex und LangChain, so eingestellt wie wir; ein Mitschnitt zeigt, was wirklich ans Modell geht; alles gemessen gegen unseren Assistenten |
 | 9.2 Haystack, DSPy, fertige RAG-Dienste (optional) | `09-frameworks/9.2-haystack-dspy-dienste` | Eine Netzwache zeigt, wohin ein Framework von sich aus will; unsere Pipeline aus Components von Haystack, Rechtefilter, die beim Aufruf nicht verloren gehen; DSPy mit Signatur statt Prompt; ein Optimierer nur auf eigenen Übungsfragen; alles gemessen gegen unseren Assistenten |
+| 10.1 Wann kein RAG, wann kein Agent | `10-abschluss/10.1-wann-kein-rag` | Was wächst, wenn alles in den Prompt geht: Laden, Lesen, Schreiben und Speicher je Fenster gemessen, dazu die Kosten je Frage bei wachsendem Bestand; eine Entscheidungshilfe zwischen RAG, ganzem Prompt, Fine-Tuning, festem Ablauf und Agent |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -310,7 +311,12 @@ mit_haystack.py aufraeumen` löscht sie wieder. `optimieren.py` läuft etwa 30 M
 was ohne die zwei Variablen passiert; es startet nur, wenn `HTTPS_PROXY` und `HTTP_PROXY` auf die Netzwache zeigen
 (`uv run python netzwache.py --protokoll messung/netz.log` in einem zweiten Terminal), die jede Verbindung ablehnt.
 
-Weitere Lektionen (Abschnitt 10) kommen mit dem Kurs dazu.
+Lektion 10.1 braucht nichts Neues. `uv run python einlesen.py --rechnung` rechnet ohne Modell. Die Messung
+setzt das Fenster je Anfrage selbst (bis 32.768 Tokens), dein Setup mit 4.096 bleibt. Sie braucht Ollama und dauert
+bei uns gut sechs Minuten; mit 16 GB Speicher nimm `--bis 14000`. Als Fülltext dienen die Gesetze aus 4.9;
+`einkauf.md` mit dem eingeschleusten Text aus 5.3 geht nicht ins Modell.
+
+Lektion 10.2 kommt mit dem Kurs dazu.
 
 ## Hinweise
 
