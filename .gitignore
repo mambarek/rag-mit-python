@@ -4,6 +4,7 @@ __pycache__/
 .env
 *.pyc
 .DS_Store
+.idea/
 vorschlaege.jsonl
 faelle.txt
 /03-erst-messen/3.3-antworten/antworten.jsonl
