@@ -144,6 +144,7 @@ Notebooks liegen im Ordner ihrer Lektion; Dateien wie `handbuch/` liegen gleich 
 | 9.1 Dieselbe Pipeline mit LlamaIndex und LangChain | `09-frameworks/9.1-llamaindex-langchain` | RAG in fünf Zeilen mit den Standardwerten eines Frameworks; unsere Pipeline aus den Bausteinen von LlamaIndex und LangChain, so eingestellt wie wir; ein Mitschnitt zeigt, was wirklich ans Modell geht; alles gemessen gegen unseren Assistenten |
 | 9.2 Haystack, DSPy, fertige RAG-Dienste (optional) | `09-frameworks/9.2-haystack-dspy-dienste` | Eine Netzwache zeigt, wohin ein Framework von sich aus will; unsere Pipeline aus Components von Haystack, Rechtefilter, die beim Aufruf nicht verloren gehen; DSPy mit Signatur statt Prompt; ein Optimierer nur auf eigenen Übungsfragen; alles gemessen gegen unseren Assistenten |
 | 10.1 Wann kein RAG, wann kein Agent | `10-abschluss/10.1-wann-kein-rag` | Was wächst, wenn alles in den Prompt geht: Laden, Lesen, Schreiben und Speicher je Fenster gemessen, dazu die Kosten je Frage bei wachsendem Bestand; eine Entscheidungshilfe zwischen RAG, ganzem Prompt, Fine-Tuning, festem Ablauf und Agent |
+| 10.2 Alles zusammen und Projektideen | `10-abschluss/10.2-alles-zusammen` | Der fertige Assistent: alles, was im Kurs gewonnen hat, in einem Ablauf für API und Messung, mit Regeln, wo sich Stufen berühren; gemessen gegen den Stand aus Abschnitt 6, mit Schranke; Projektideen mit Daten, die man nutzen darf |
 
 Ab Abschnitt 3 nutzen alle Lektionen das größere Handbuch im Ordner `handbuch/` (8 Dateien, 45 Abschnitte).
 
@@ -316,7 +317,13 @@ setzt das Fenster je Anfrage selbst (bis 32.768 Tokens), dein Setup mit 4.096 bl
 bei uns gut sechs Minuten; mit 16 GB Speicher nimm `--bis 14000`. Als Fülltext dienen die Gesetze aus 4.9;
 `einkauf.md` mit dem eingeschleusten Text aus 5.3 geht nicht ins Modell.
 
-Lektion 10.2 kommt mit dem Kurs dazu.
+Lektion 10.2 braucht nichts Neues. Im Ordner der Lektion baust du einmal, was 6.7 und 8.2 brauchten:
+`uv run python pruefen.py`, `uv run python indexieren.py`, `uv run python datenbank.py` und `uv run python kurse.py
+--anlegen`. Dann startet die API mit `uv run uvicorn api:app --port 8080`, und `uv run python chat.py` fragt sie im
+Terminal. `messen.py` braucht dieselben Schritte, aber keine laufende API. Ein Lauf über alle 209 Fälle dauert bei
+uns 9 bis 17 Minuten je Variante, alle vier mit `sicherheit` knapp eine Stunde. `messen.py kontrolle` vergleicht
+mit deinen Läufen aus 8.2: Dort müssen `messen.py lauf kaskade` und `messen.py lauf kaskade --alt` einmal gelaufen
+sein. Projektideen und die Liste, was du für deine eigenen Daten änderst, stehen in `projektideen.md` und `uebung.md`.
 
 ## Hinweise
 

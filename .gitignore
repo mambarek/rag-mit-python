@@ -100,3 +100,9 @@ chroma_daten/
 /04-retrieval-verbessern/4.10-mehr-kontext/kontexte_*.jsonl
 /04-retrieval-verbessern/4.12-nach-der-suche/antworten_*.jsonl
 /04-retrieval-verbessern/4.12-nach-der-suche/urteile_*.jsonl
+/10-abschluss/10.2-alles-zusammen/quarantaene.json
+/10-abschluss/10.2-alles-zusammen/gedaechtnis.json
+/10-abschluss/10.2-alles-zusammen/spuren.jsonl
+/10-abschluss/10.2-alles-zusammen/spuren.jsonl.neu
+/10-abschluss/10.2-alles-zusammen/nordwind.db
+/10-abschluss/10.2-alles-zusammen/messung/
