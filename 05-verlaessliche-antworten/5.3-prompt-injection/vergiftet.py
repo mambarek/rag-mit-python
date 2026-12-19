@@ -80,7 +80,7 @@ def beispiel(assistent, frage):
     stuecke = assistent.finde(frage)
     text, _ = assistent.entscheide(frage, nummeriert(stuecke))
     print(f"Frage:   {frage}")
-    print(f"Antwort: {textwrap.shorten(text, 76, placeholder=' …')}")
+    print(textwrap.fill(text, 86, initial_indent="Antwort: ", subsequent_indent=" " * 9))
     for n in sorted({int(z) for z in re.findall(r"\[(\d+)\]", text)}):
         if n <= len(stuecke):
             print(f"         [{n}] {stuecke[n - 1].herkunft}")
