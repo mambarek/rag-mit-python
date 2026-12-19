@@ -1,4 +1,5 @@
-"""Hybrid-Suche wie in 5.2: Beide Suchwege sehen nur erlaubte Stücke."""
+"""Hybrid-Suche wie in 5.2: Beide Suchwege sehen nur erlaubte Stücke.
+Neu im Exkurs von 5.3: eigene Stücke und Sammlung, für vergiftet.py."""
 import numpy as np
 from qdrant_client.models import FieldCondition, Filter, MatchAny
 
@@ -13,11 +14,13 @@ def nur(darf):
 
 
 class Suche:
-    def __init__(self, client, modell, darf=None):
+    def __init__(self, client, modell, darf=None, stuecke=None, sammlung=SAMMLUNG):
         """darf: erlaubte Werte für zugriff, zum Beispiel ["alle"].
-        None heißt ohne Filter, wie in 5.1."""
+        None heißt ohne Filter, wie in 5.1. stuecke: so, wie sie in sammlung stehen."""
         self.client, self.modell, self.darf = client, modell, darf
-        alle = lade()  # gleiche Reihenfolge wie in Qdrant: id = Platz in dieser Liste
+        self.sammlung = sammlung
+        # gleiche Reihenfolge wie in Qdrant: id = Platz in dieser Liste
+        alle = lade() if stuecke is None else stuecke
         self.ids = [i for i, s in enumerate(alle) if darf is None or s.zugriff in darf]
         self.stuecke = [alle[i] for i in self.ids]  # nur erlaubte Stücke, auch für BM25
         self.bm25 = BM25([einbettungstext(s) for s in self.stuecke])
@@ -26,7 +29,7 @@ class Suche:
         """Cosine-Ähnlichkeit aus Qdrant, ein Wert je erlaubtem Stück."""
         vektor = self.modell.encode(frage, normalize_embeddings=True).tolist()
         filter_ = None if self.darf is None else nur(self.darf)
-        punkte = self.client.query_points(SAMMLUNG, query=vektor, query_filter=filter_,
+        punkte = self.client.query_points(self.sammlung, query=vektor, query_filter=filter_,
                                           limit=len(self.stuecke)).points
         if not punkte:
             raise RuntimeError("Qdrant liefert nichts: indexieren.py aus 5.3 ausführen")
